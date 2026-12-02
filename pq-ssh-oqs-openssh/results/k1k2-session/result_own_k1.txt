@@ -1,6 +1,0 @@
-# лист входных данных, 2026-12-02 19:08:11
-# K2: random 64
-K1=kristina,ctc-262m
-K2=cfd48e02dc597f0236ae1b8deb54e80a7d5b3083b2f93ac99737db1db27fdb0f
-LEN=64
-KEY=181ad16abc470e549f36f0517244a6578988cba9954fcdd34fd7fef4a6b43bff
