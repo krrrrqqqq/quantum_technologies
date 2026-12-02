@@ -1,0 +1,153 @@
+Сессия формирования результирующего ключа (K1 + K2)
+Дата: 2026-12-02 20:04:17 +05, хост: DESKTOP-DMNADR9, пользователь: kristina
+Python: Python 3.14.4
+Метод: HKDF-SHA512 (RFC 5869), salt = K1, ikm = K2
+
+=== 1. Лист входных данных: рандом 128 делим на 2 -> K1 и K2 по 64 ===
+Используется существующий лист входных данных /home/kristina/pq-lab/inputs.txt
+
+=== 2. Результирующий ключ из K1 и K2, длины 32 / 64 / 128 ===
+[20:04:17] $ python3 /home/kristina/pq-lab/k1k2.py make --input /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs.txt --len 32 
+K1 (идентификация): 6aea04bc27dc4aa51e2083965d1ba01586fbd413bfe5c5bb873855839397fc15  | длина 64 симв.
+K2 (валидация):     5a44819e68e92e8895a78ef766f651ba48e659bf0b45f8b13b302b3649fc4283  | длина 64 симв. | источник: лист входных данных /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 32 hex-символов = 16 байт
+Результирующий ключ (32): af814606473bbcfe489beaf5f84cb6a5
+[код возврата: 0]
+
+[20:04:17] $ python3 /home/kristina/pq-lab/k1k2.py make --input /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs.txt --len 64 
+K1 (идентификация): 6aea04bc27dc4aa51e2083965d1ba01586fbd413bfe5c5bb873855839397fc15  | длина 64 симв.
+K2 (валидация):     5a44819e68e92e8895a78ef766f651ba48e659bf0b45f8b13b302b3649fc4283  | длина 64 симв. | источник: лист входных данных /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 64 hex-символов = 32 байт
+Результирующий ключ (64): 146c4bd31ce433707cc0fd734d62585744bfe2438df9b9ef6d5fe8f63332ef32
+[код возврата: 0]
+
+[20:04:17] $ python3 /home/kristina/pq-lab/k1k2.py make --input /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs.txt --len 128 
+K1 (идентификация): 6aea04bc27dc4aa51e2083965d1ba01586fbd413bfe5c5bb873855839397fc15  | длина 64 симв.
+K2 (валидация):     5a44819e68e92e8895a78ef766f651ba48e659bf0b45f8b13b302b3649fc4283  | длина 64 симв. | источник: лист входных данных /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 128 hex-символов = 64 байт
+Результирующий ключ (128): c60de2205f38dba7bd00ebd3ed519936f0a0ede8fc79229b3484f50b7a24acf948344ce9f29828e6fc6a8fe2a4b97c7230b24f5aa211fba8b7f3a15f07a5c665
+[код возврата: 0]
+
+=== 3. Подтверждение ключа (verify) ===
+[20:04:17] $ python3 /home/kristina/pq-lab/k1k2.py verify --input /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs.txt --key 146c4bd31ce433707cc0fd734d62585744bfe2438df9b9ef6d5fe8f63332ef32 
+Ключ ПОДТВЕРЖДЁН: K1 и K2 совпадают
+[код возврата: 0]
+
+Контроль: ключ с одним изменённым символом должен НЕ пройти проверку
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py verify --input /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs.txt --key 146c4bd31ce433707cc0fd734d62585744bfe2438df9b9ef6d5fe8f63332ef30 
+Ключ НЕ совпадает с K1/K2
+[код возврата: 1]
+
+=== 4. Повтор: те же K1 и K2 дают тот же ключ ===
+Совпадает: 146c4bd31ce433707cc0fd734d62585744bfe2438df9b9ef6d5fe8f63332ef32
+
+=== 5. K1 задаём сами (слова через запятую), K2 рандомный ===
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py make --k1 kristina\,\ ctc-262m --k2-random 64 --len 64 --save /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/result_own_k1.txt 
+K1 (идентификация): kristina,ctc-262m  | длина 17 симв.
+K2 (валидация):     3ea2e7c74d7a25174fd033a8b451ff81c966472f18853987da6e2a3b1cc733eb  | длина 64 симв. | источник: random 64
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 64 hex-символов = 32 байт
+Результирующий ключ (64): d0e5585dfbc6e6ef152ce0a415f45b891899f2b5ff94f041bf5fc30d5f8c1734
+K1, K2 и ключ сохранены в /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/result_own_k1.txt
+[код возврата: 0]
+
+Нормализация K1: 'kristina, ctc-262m' и 'kristina,ctc-262m' - один и тот же K1:
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py make --k1 kristina\,ctc-262m --k2 test --len 32 
+K1 (идентификация): kristina,ctc-262m  | длина 17 симв.
+K2 (валидация):     test  | длина 4 симв. | источник: введён вручную
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 32 hex-символов = 16 байт
+Результирующий ключ (32): bce5f2d7b505eb4da39cfe6a59a24737
+[код возврата: 0]
+
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py make --k1 kristina\,\ ctc-262m --k2 test --len 32 
+K1 (идентификация): kristina,ctc-262m  | длина 17 симв.
+K2 (валидация):     test  | длина 4 симв. | источник: введён вручную
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 32 hex-символов = 16 байт
+Результирующий ключ (32): bce5f2d7b505eb4da39cfe6a59a24737
+[код возврата: 0]
+
+=== 6. K2 из таблицы (строчный анализ) + состояние сервера и текущая дата ===
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py make --k1 kristina\,\ ctc-262m --k2-file /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/server_table.csv --k2-state --len 128 --save /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/result_table_k2.txt 
+K1 (идентификация): kristina,ctc-262m  | длина 17 симв.
+K2 (валидация):     server,status,date | DESKTOP-DMNADR9,up,2026-12-02 | db01,up,2026-12-0...  | длина 104 симв. | источник: таблица/текст /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/server_table.csv + состояние сервера + дата
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 128 hex-символов = 64 байт
+Результирующий ключ (128): ce841330a04aa2473a57910b490606e964dea2dbbff4a06d247461f5e2641000136764abe8868412ef034609c9e7bf02406344f957471e2118419be8c6740b5b
+K1, K2 и ключ сохранены в /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/result_table_k2.txt
+[код возврата: 0]
+
+=== 7. K1 = открытый ключ сервера ML-DSA-65 (большой K1), выход регулируется длиной ===
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py make --k1-file /home/kristina/pq-lab/host_key.pub --k2-random 128 --len 64 --save /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/result_mldsa_k1.txt 
+K1 (идентификация): ssh-mldsa-65 AAAADHNzaC1tbGRzYS02NQAAB6DmUjtjL20QbrSAeeFvXLT16sz1drRWH...  | длина 2670 симв.
+K2 (валидация):     78d6a292760c737d13f9423d9b8cc3826779e7875ef9de2eaa2b60bc38102eef961390...  | длина 128 симв. | источник: random 128
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 64 hex-символов = 32 байт
+Результирующий ключ (64): 6cd21670fba4ebca6e20b8c7a8d773c15c10aa4e412df0adadcbbc7773c8c159
+K1, K2 и ключ сохранены в /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/result_mldsa_k1.txt
+[код возврата: 0]
+
+=== 8. Гибрид: K1 64 из ML-DSA-65 + K2 128 из Ed25519 -> результирующий ключ ===
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py hybrid --generate --keys-dir /home/kristina/pq-lab/hybrid_keys --keygen /home/kristina/openssh/ssh-keygen --k1-len 64 --k2-len 128 --len 64 --out /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs_64_128.txt --save 
+Ключ /home/kristina/pq-lab/hybrid_keys/mldsa65 уже есть - используется он
+Ключ /home/kristina/pq-lab/hybrid_keys/ed25519 уже есть - используется он
+K1 (ML-DSA-65, 64 симв.): d852e24d72b84ccd40ca0554fba99e1d53ee3ff76e8eef26d2d7f3ad7cac2787
+   источник: ssh-mldsa-65, закрытый ключ 4032 байт (mldsa65)
+K2 (Ed25519, 128 симв.):  9aef30a2e331867869d93f2355918339504bd10b409378ed818cf3b0ded56c3fec2979750944152cd647f4ffc5f8c6a3a2b65dd8067a52f2f6bad87d2bdefb44
+   источник: ssh-ed25519, закрытый ключ 64 байт (ed25519)
+Метод: K = SHAKE256(метка|алгоритм|ключ); результат HKDF-SHA512(salt=K1, ikm=K2), 64 hex-символов = 32 байт
+Результирующий ключ (64): 4802e7a2e22504c78d69c89c039fed5a811c5e8630c468c80835e59ce4493752
+K1 и K2 записаны в лист входных данных: /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs_64_128.txt
+[код возврата: 0]
+
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py verify --input /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs_64_128.txt --key 4802e7a2e22504c78d69c89c039fed5a811c5e8630c468c80835e59ce4493752 
+Ключ ПОДТВЕРЖДЁН: K1 и K2 совпадают
+[код возврата: 0]
+
+Повтор с теми же ключами -> тот же результат:
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py hybrid --mldsa /home/kristina/pq-lab/hybrid_keys/mldsa65 --ed25519 /home/kristina/pq-lab/hybrid_keys/ed25519 --k1-len 64 --k2-len 128 --len 64 --out /dev/null 
+K1 (ML-DSA-65, 64 симв.): d852e24d72b84ccd40ca0554fba99e1d53ee3ff76e8eef26d2d7f3ad7cac2787
+   источник: ssh-mldsa-65, закрытый ключ 4032 байт (mldsa65)
+K2 (Ed25519, 128 симв.):  9aef30a2e331867869d93f2355918339504bd10b409378ed818cf3b0ded56c3fec2979750944152cd647f4ffc5f8c6a3a2b65dd8067a52f2f6bad87d2bdefb44
+   источник: ssh-ed25519, закрытый ключ 64 байт (ed25519)
+Метод: K = SHAKE256(метка|алгоритм|ключ); результат HKDF-SHA512(salt=K1, ikm=K2), 64 hex-символов = 32 байт
+Результирующий ключ (64): 4802e7a2e22504c78d69c89c039fed5a811c5e8630c468c80835e59ce4493752
+K1 и K2 записаны в лист входных данных: /dev/null
+[код возврата: 0]
+
+Те же K1 64 + K2 128, выход 32 и 128 символов:
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py make --input /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs_64_128.txt --len 32 
+K1 (идентификация): d852e24d72b84ccd40ca0554fba99e1d53ee3ff76e8eef26d2d7f3ad7cac2787  | длина 64 симв.
+K2 (валидация):     9aef30a2e331867869d93f2355918339504bd10b409378ed818cf3b0ded56c3fec2979...  | длина 128 симв. | источник: лист входных данных /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs_64_128.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 32 hex-символов = 16 байт
+Результирующий ключ (32): 05817e16e9d1782a4c9e5b9833313786
+[код возврата: 0]
+
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py make --input /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs_64_128.txt --len 128 
+K1 (идентификация): d852e24d72b84ccd40ca0554fba99e1d53ee3ff76e8eef26d2d7f3ad7cac2787  | длина 64 симв.
+K2 (валидация):     9aef30a2e331867869d93f2355918339504bd10b409378ed818cf3b0ded56c3fec2979...  | длина 128 симв. | источник: лист входных данных /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/inputs_64_128.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 128 hex-символов = 64 байт
+Результирующий ключ (128): 45294d73b6e882d1eb3e2ef6997c72e17282e95fe981b2967d346985b51ac7c52bddb13784aaa2e3df799dfb5c9a74f042679fddf692fd8a67319e648b0514b7
+[код возврата: 0]
+
+Для сравнения - из открытых ключей (1952 + 32 байта), результат не секретный:
+[20:04:18] $ python3 /home/kristina/pq-lab/k1k2.py hybrid --mldsa /home/kristina/pq-lab/hybrid_keys/mldsa65.pub --ed25519 /home/kristina/pq-lab/hybrid_keys/ed25519.pub --k1-len 64 --k2-len 128 --len 64 --out /dev/null 
+K1 (ML-DSA-65, 64 симв.): 442cf144656b050809c85ba57f221d3d8368c4f3b44ac92a2618c1a008107a98
+   источник: ssh-mldsa-65, открытый ключ 1952 байт (mldsa65.pub)
+K2 (Ed25519, 128 симв.):  a6423334af20db95ffbe5452a3783ae77f87ef6e0852cb0791fab18d50068334497e2acb669a0505d49578630e3bd9775ec323f246f8e5779331a11540bb0523
+   источник: ssh-ed25519, открытый ключ 32 байт (ed25519.pub)
+Метод: K = SHAKE256(метка|алгоритм|ключ); результат HKDF-SHA512(salt=K1, ikm=K2), 64 hex-символов = 32 байт
+Результирующий ключ (64): f5bad0d52cbfe4598027710d63a40e1890c91d7467aea6dc90cabfff5eae06a9
+K1 и K2 записаны в лист входных данных: /dev/null
+ВНИМАНИЕ: оба ключа открытые - результирующий ключ может вычислить любой, у кого есть .pub. Для секретного ключа укажите закрытый ключ (файл без .pub).
+[код возврата: 0]
+
+=== 9. Недопустимые длины отклоняются ===
+[20:04:19] $ python3 /home/kristina/pq-lab/k1k2.py make --k1 x --k2 y --len 48 
+Ошибка: длина ключа должна быть (32, 64, 128), получено 48
+[код возврата: 1]
+
+[20:04:19] $ python3 /home/kristina/pq-lab/k1k2.py hybrid --mldsa /dev/null --ed25519 /dev/null --k1-len 256 
+Ошибка: длина K1 должна быть (64, 128), получено 256
+[код возврата: 1]
+
+[20:04:19] $ python3 /home/kristina/pq-lab/k1k2.py split --random 100 --out /dev/null 
+Ошибка: длина токена должна быть (64, 128), получено 100
+[код возврата: 1]
+

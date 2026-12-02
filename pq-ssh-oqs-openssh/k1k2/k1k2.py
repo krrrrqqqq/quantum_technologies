@@ -12,6 +12,11 @@ K2 - валидационный ключ. Три способа:
 Результат - HKDF-SHA512(salt = K1, ikm = K2), длина 32, 64 или 128 hex-символов.
 Одни и те же K1 и K2 всегда дают один и тот же ключ.
 
+Гибрид (hybrid): K1 из ключа ML-DSA-65 (пост-квантовый), K2 из ключа Ed25519 (классический),
+64 ML-DSA-65 + 128 Ed25519 символов: K = SHAKE256(метка | алгоритм | материал ключа).
+Материал: из закрытого ключа - секретная часть (ML-DSA-65: 4032 байта, Ed25519: 64 байта),
+из .pub - открытый ключ (ML-DSA-65: 1952 байта, Ed25519: 32 байта).
+
 Примеры:
   python3 k1k2.py split --random 128                 # рандом 128 делим на 2: K1 и K2 по 64, в inputs.txt
   python3 k1k2.py make --input inputs.txt --len 64   # ключ из листа входных данных
@@ -19,10 +24,13 @@ K2 - валидационный ключ. Три способа:
   python3 k1k2.py make --k1 "alpha,beta" --k2 "мой K2" --len 32
   python3 k1k2.py make --k1-file ~/pq-lab/host_key.pub --k2-file server_table.csv --k2-state --len 64
   python3 k1k2.py verify --input inputs.txt --key <результирующий ключ>
+  python3 k1k2.py hybrid --generate                  # ключи ML-DSA-65 + Ed25519 -> K1 64 + K2 128 -> ключ 64
+  python3 k1k2.py hybrid --mldsa hybrid_keys/mldsa65 --ed25519 hybrid_keys/ed25519 --len 128
 """
-import argparse, datetime, hashlib, hmac, os, secrets, socket, sys, unicodedata
+import argparse, base64, datetime, hashlib, hmac, os, secrets, socket, struct, subprocess, sys, unicodedata
 
-TOKEN_LENS = (64, 128)          # разрешённые длины токенов K1/K2 при генерации
+TOKEN_LENS = (64, 128)          # разрешённые длины токенов K1/K2 (hex-символы)
+SPLIT_LENS = (64, 128)          # длина рандома, который делим на 2
 OUT_LENS = (32, 64, 128)        # разрешённые длины результирующего ключа (hex-символы)
 LABEL = b"pq-lab-k1k2-v1"
 
@@ -50,9 +58,9 @@ def normalize_k1(text: str, strict: bool) -> str:
 
 
 # ---------- K2 ----------
-def random_token(n: int) -> str:
-    if n not in TOKEN_LENS:
-        sys.exit(f"Ошибка: длина токена должна быть {TOKEN_LENS}, получено {n}")
+def random_token(n: int, allowed=TOKEN_LENS) -> str:
+    if n not in allowed:
+        sys.exit(f"Ошибка: длина токена должна быть {allowed}, получено {n}")
     return secrets.token_hex(n // 2)     # n hex-символов = n/2 байт
 
 
@@ -147,9 +155,64 @@ def short(s: str, n=70) -> str:
     return v if len(v) <= n else v[:n] + "..."
 
 
+# ---------- ключи SSH: ML-DSA-65 и Ed25519 ----------
+def _rs(b: bytes, o: int):
+    n = struct.unpack(">I", b[o:o + 4])[0]
+    return b[o + 4:o + 4 + n], o + 4 + n
+
+
+def read_ssh_key(path: str, expect: str):
+    """Возвращает (вид, материал, описание). Закрытый ключ -> секретная часть, .pub -> открытый ключ."""
+    path = os.path.expanduser(path)
+    with open(path, encoding="utf-8") as f:
+        text = f.read().strip()
+    if text.startswith("-----BEGIN OPENSSH PRIVATE KEY-----"):
+        d = base64.b64decode("".join(l for l in text.splitlines() if "-----" not in l))
+        if not d.startswith(b"openssh-key-v1\0"):
+            sys.exit(f"Ошибка: {path} - не ключ OpenSSH")
+        o = 15
+        cipher, o = _rs(d, o); _, o = _rs(d, o); _, o = _rs(d, o); o += 4
+        _, o = _rs(d, o); priv, o = _rs(d, o)
+        if cipher != b"none":
+            sys.exit(f"Ошибка: {path} защищён паролем. Снимите пароль: ssh-keygen -p -f {path}")
+        t, p = _rs(priv, 8); pk, p = _rs(priv, p); sk, p = _rs(priv, p)
+        kind, mat = "закрытый", sk
+    else:
+        parts = text.split()
+        if len(parts) < 2:
+            sys.exit(f"Ошибка: {path} - не ключ OpenSSH")
+        blob = base64.b64decode(parts[1])
+        t, o = _rs(blob, 0); pk, o = _rs(blob, o)
+        kind, mat = "открытый", pk
+    if t.decode() != expect:
+        sys.exit(f"Ошибка: в {path} ключ {t.decode()}, нужен {expect}")
+    return kind, mat, f"{expect}, {kind} ключ {len(mat)} байт ({os.path.basename(path)})"
+
+
+def key_token(role: str, alg: str, material: bytes, n: int) -> str:
+    if n not in TOKEN_LENS:
+        sys.exit(f"Ошибка: длина токена должна быть {TOKEN_LENS}, получено {n}")
+    return hashlib.shake_256(LABEL + b"|" + role.encode() + b"|" + alg.encode() + b"|" + material).hexdigest(n // 2)
+
+
+def generate_keys(keys_dir: str, keygen: str):
+    keys_dir = os.path.expanduser(keys_dir)
+    os.makedirs(keys_dir, exist_ok=True)
+    out = {}
+    for name, t in (("mldsa65", "ssh-mldsa-65"), ("ed25519", "ed25519")):
+        f = os.path.join(keys_dir, name)
+        if os.path.exists(f):
+            print(f"Ключ {f} уже есть - используется он")
+        else:
+            subprocess.run([os.path.expanduser(keygen), "-q", "-t", t, "-N", "", "-C", f"k1k2-{name}", "-f", f], check=True)
+            print(f"Создан ключ {t}: {f}")
+        out[name] = f
+    return out["mldsa65"], out["ed25519"]
+
+
 # ---------- команды ----------
 def cmd_split(a):
-    r = random_token(a.random)
+    r = random_token(a.random, SPLIT_LENS)
     half = len(r) // 2
     k1, k2 = r[:half], r[half:]
     write_input(a.out, k1, k2, f"random {a.random} разделён на 2: K1 и K2 по {half} символов")
@@ -174,6 +237,39 @@ def cmd_make(a):
         with open(os.path.expanduser(a.save), "a", encoding="utf-8") as f:
             f.write(f"LEN={a.len}\nKEY={key}\n")
         print(f"K1, K2 и ключ сохранены в {a.save}")
+
+
+def cmd_hybrid(a):
+    for name, n in (("K1", a.k1_len), ("K2", a.k2_len)):
+        if n not in TOKEN_LENS:
+            sys.exit(f"Ошибка: длина {name} должна быть {TOKEN_LENS}, получено {n}")
+    if a.len not in OUT_LENS:
+        sys.exit(f"Ошибка: длина ключа должна быть {OUT_LENS}, получено {a.len}")
+    mldsa, ed = a.mldsa, a.ed25519
+    if a.generate:
+        g1, g2 = generate_keys(a.keys_dir, a.keygen)
+        mldsa, ed = mldsa or g1, ed or g2
+    if not mldsa or not ed:
+        sys.exit("Ошибка: укажите --mldsa и --ed25519 или используйте --generate")
+    kind1, m1, d1 = read_ssh_key(mldsa, "ssh-mldsa-65")
+    kind2, m2, d2 = read_ssh_key(ed, "ssh-ed25519")
+    k1 = key_token("K1", "ssh-mldsa-65", m1, a.k1_len)
+    k2 = key_token("K2", "ssh-ed25519", m2, a.k2_len)
+    key = derive(k1, k2, a.len)
+    write_input(a.out, k1, k2, f"гибрид: K1 из {d1}; K2 из {d2}")
+    print(f"K1 (ML-DSA-65, {a.k1_len} симв.): {k1}")
+    print(f"   источник: {d1}")
+    print(f"K2 (Ed25519, {a.k2_len} симв.):  {k2}")
+    print(f"   источник: {d2}")
+    print(f"Метод: K = SHAKE256(метка|алгоритм|ключ); результат HKDF-SHA512(salt=K1, ikm=K2), {a.len} hex-символов = {a.len // 2} байт")
+    print(f"Результирующий ключ ({a.len}): {key}")
+    print(f"K1 и K2 записаны в лист входных данных: {a.out}")
+    if kind1 == kind2 == "открытый":
+        print("ВНИМАНИЕ: оба ключа открытые - результирующий ключ может вычислить любой, у кого есть .pub."
+              " Для секретного ключа укажите закрытый ключ (файл без .pub).")
+    if a.save:
+        with open(os.path.expanduser(a.out), "a", encoding="utf-8") as f:
+            f.write(f"LEN={a.len}\nKEY={key}\n")
 
 
 def cmd_verify(a):
@@ -211,6 +307,19 @@ def main():
         else:
             q.add_argument("--key", required=True, help="ключ для проверки")
         q.set_defaults(func=fn)
+
+    h = sub.add_parser("hybrid", help="гибрид: K1 из ML-DSA-65, K2 из Ed25519 -> результирующий ключ")
+    h.add_argument("--mldsa", help="ключ ML-DSA-65 (закрытый или .pub) -> K1")
+    h.add_argument("--ed25519", help="ключ Ed25519 (закрытый или .pub) -> K2")
+    h.add_argument("--generate", action="store_true", help="создать новые ключи ML-DSA-65 и Ed25519 через ssh-keygen")
+    h.add_argument("--keys-dir", default="~/pq-lab/hybrid_keys", help="папка для новых ключей")
+    h.add_argument("--keygen", default="~/openssh/ssh-keygen", help="ssh-keygen из сборки OQS")
+    h.add_argument("--k1-len", type=int, default=64, help="длина K1 из ML-DSA-65: 64 или 128 (по умолч. 64)")
+    h.add_argument("--k2-len", type=int, default=128, help="длина K2 из Ed25519: 64 или 128 (по умолч. 128)")
+    h.add_argument("--len", type=int, default=64, help="длина ключа: 32, 64 или 128 (по умолч. 64)")
+    h.add_argument("--out", default="inputs_64_128.txt", help="лист входных данных для K1/K2")
+    h.add_argument("--save", action="store_true", help="дописать длину и ключ в лист входных данных")
+    h.set_defaults(func=cmd_hybrid)
 
     a = p.parse_args()
     a.func(a)

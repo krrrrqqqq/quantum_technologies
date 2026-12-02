@@ -1,0 +1,16 @@
+РЕЗУЛЬТИРУЮЩИЙ КЛЮЧ
+===================
+
+Работа:  Пост-квантовый SSH (OQS-OpenSSH) и формирование ключа из K1 и K2
+Автор:   Кристина Шиманаева (Kristina Shimanayeva), группа CTC-262M, IITU
+Стенд:   Ubuntu (WSL), DESKTOP-DMNADR9
+Дата:    2026-12-02
+
+Гибрид:  K1 (64 символа) из ключа ML-DSA-65 + K2 (128 символов) из ключа Ed25519
+Метод:   K = SHAKE256(метка|алгоритм|ключ); результат = HKDF-SHA512(salt = K1, ikm = K2)
+Длина:   64 hex-символа (32 байта)
+Команда: python3 k1k2.py hybrid --mldsa hybrid_keys/mldsa65 --ed25519 hybrid_keys/ed25519 --k1-len 64 --k2-len 128 --len 64
+
+K1=d852e24d72b84ccd40ca0554fba99e1d53ee3ff76e8eef26d2d7f3ad7cac2787
+K2=9aef30a2e331867869d93f2355918339504bd10b409378ed818cf3b0ded56c3fec2979750944152cd647f4ffc5f8c6a3a2b65dd8067a52f2f6bad87d2bdefb44
+KEY=4802e7a2e22504c78d69c89c039fed5a811c5e8630c468c80835e59ce4493752

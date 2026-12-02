@@ -1,0 +1,6 @@
+# лист входных данных, 2026-12-02 20:04:18
+# K2: random 64
+K1=kristina,ctc-262m
+K2=3ea2e7c74d7a25174fd033a8b451ff81c966472f18853987da6e2a3b1cc733eb
+LEN=64
+KEY=d0e5585dfbc6e6ef152ce0a415f45b891899f2b5ff94f041bf5fc30d5f8c1734

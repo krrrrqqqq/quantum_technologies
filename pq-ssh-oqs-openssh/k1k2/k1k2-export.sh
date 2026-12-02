@@ -65,8 +65,28 @@ if [ -f "$DIR/host_key.pub" ]; then
   run $PY make --k1-file "$DIR/host_key.pub" --k2-random 128 --len 64 --save "$OUT/result_mldsa_k1.txt"
 fi
 
-step "8. Недопустимые длины отклоняются"
+KEYGEN=${KEYGEN:-$HOME/openssh/ssh-keygen}
+if [ -x "$KEYGEN" ] || [ -f "$DIR/hybrid_keys/mldsa65" ]; then
+  step "8. Гибрид: K1 64 из ML-DSA-65 + K2 128 из Ed25519 -> результирующий ключ"
+  # используются ключи из $DIR/hybrid_keys (если их нет - создаются); закрытые ключи в выгрузку НЕ копируются
+  run $PY hybrid --generate --keys-dir "$DIR/hybrid_keys" --keygen "$KEYGEN" --k1-len 64 --k2-len 128 --len 64 --out "$OUT/inputs_64_128.txt" --save
+  HKEY=$(grep '^KEY=' "$OUT/inputs_64_128.txt" | cut -d= -f2)
+  run $PY verify --input "$OUT/inputs_64_128.txt" --key "$HKEY"
+  echo "Повтор с теми же ключами -> тот же результат:" | tee -a "$LOG"
+  run $PY hybrid --mldsa "$DIR/hybrid_keys/mldsa65" --ed25519 "$DIR/hybrid_keys/ed25519" --k1-len 64 --k2-len 128 --len 64 --out /dev/null
+  echo "Те же K1 64 + K2 128, выход 32 и 128 символов:" | tee -a "$LOG"
+  for L in 32 128; do run $PY make --input "$OUT/inputs_64_128.txt" --len $L; done
+  echo "Для сравнения - из открытых ключей (1952 + 32 байта), результат не секретный:" | tee -a "$LOG"
+  run $PY hybrid --mldsa "$DIR/hybrid_keys/mldsa65.pub" --ed25519 "$DIR/hybrid_keys/ed25519.pub" --k1-len 64 --k2-len 128 --len 64 --out /dev/null
+  mkdir -p "$OUT/hybrid_pub" && cp "$DIR"/hybrid_keys/*.pub "$OUT/hybrid_pub/"
+  for f in "$OUT"/hybrid_pub/*.pub; do "$KEYGEN" -lf "$f" 2>/dev/null || ssh-keygen -lf "$f"; done > "$OUT/hybrid_pub/fingerprints.txt"
+else
+  echo "Шаг 8 (гибрид) пропущен: не найден $KEYGEN" | tee -a "$LOG"
+fi
+
+step "9. Недопустимые длины отклоняются"
 run $PY make --k1 x --k2 y --len 48
+run $PY hybrid --mldsa /dev/null --ed25519 /dev/null --k1-len 256
 run $PY split --random 100 --out /dev/null
 
 # итоговый отчёт
@@ -75,6 +95,11 @@ K1=$(grep '^K1=' "$OUT/inputs.txt" | cut -d= -f2-); K2=$(grep '^K2=' "$OUT/input
   echo "K1 (${#K1} симв.): $K1"
   echo "K2 (${#K2} симв.): $K2"
   for L in 32 64 128; do echo "Ключ $L: $($PY make --input "$OUT/inputs.txt" --len $L | awk '/Результирующий ключ/ {print $NF}')"; done
+  if [ -f "$OUT/inputs_64_128.txt" ]; then
+    echo "Гибрид: K1 (64, ML-DSA-65): $(grep '^K1=' "$OUT/inputs_64_128.txt" | cut -d= -f2)"
+    echo "        K2 (128, Ed25519):  $(grep '^K2=' "$OUT/inputs_64_128.txt" | cut -d= -f2)"
+    echo "        Результирующий ключ (64): $(grep '^KEY=' "$OUT/inputs_64_128.txt" | cut -d= -f2)"
+  fi
   echo "Проверка verify: $(grep -c 'ПОДТВЕРЖДЁН' "$LOG") подтверждён, $(grep -c 'НЕ совпадает' "$LOG") отклонён (подделка)"
 } | tee "$OUT/report.txt"
 cp "$DIR/k1k2.py" "$OUT/"

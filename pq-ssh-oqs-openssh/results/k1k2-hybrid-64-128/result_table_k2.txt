@@ -1,0 +1,6 @@
+# лист входных данных, 2026-12-02 20:04:18
+# K2: таблица/текст /home/kristina/pq-lab/exports/k1k2_session_20261202_200417/server_table.csv + состояние сервера + дата
+K1=kristina,ctc-262m
+K2=server,status,date\nDESKTOP-DMNADR9,up,2026-12-02\ndb01,up,2026-12-02\nhost=DESKTOP-DMNADR9\ndate=2026-12-02
+LEN=128
+KEY=ce841330a04aa2473a57910b490606e964dea2dbbff4a06d247461f5e2641000136764abe8868412ef034609c9e7bf02406344f957471e2118419be8c6740b5b
