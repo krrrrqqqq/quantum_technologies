@@ -1,0 +1,2073 @@
+Makefile:772: warning: ignoring prerequisites on suffix rule definition
+/usr/bin/mkdir -p `pwd`/regress/unittests/test_helper
+/usr/bin/mkdir -p `pwd`/regress/unittests/authopt
+/usr/bin/mkdir -p `pwd`/regress/unittests/bitmap
+/usr/bin/mkdir -p `pwd`/regress/unittests/conversion
+/usr/bin/mkdir -p `pwd`/regress/unittests/hostkeys
+/usr/bin/mkdir -p `pwd`/regress/unittests/kex
+/usr/bin/mkdir -p `pwd`/regress/unittests/match
+/usr/bin/mkdir -p `pwd`/regress/unittests/crypto
+/usr/bin/mkdir -p `pwd`/regress/unittests/misc
+/usr/bin/mkdir -p `pwd`/regress/unittests/servconf
+/usr/bin/mkdir -p `pwd`/regress/unittests/sshbuf
+/usr/bin/mkdir -p `pwd`/regress/unittests/sshkey
+/usr/bin/mkdir -p `pwd`/regress/unittests/sshsig
+/usr/bin/mkdir -p `pwd`/regress/unittests/utf8
+/usr/bin/mkdir -p `pwd`/regress/misc/sk-dummy
+/usr/bin/mkdir -p `pwd`/regress/misc/ssh-verify-attestation
+[ -f `pwd`/regress/Makefile ] || \
+    ln -s `cd . && pwd`/regress/Makefile `pwd`/regress/Makefile
+(cd openbsd-compat && make)
+make[1]: Entering directory '/home/student/openssh/openbsd-compat'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/home/student/openssh/openbsd-compat'
+cd ./regress || exit $?; \
+AWK='mawk' \
+EGREP='/usr/bin/grep -E' \
+OPENSSL_BIN='/usr/bin/openssl' \
+make \
+	.CURDIR="/home/student/openssh/regress" \
+	.OBJDIR="/home/student/openssh/regress" \
+	BUILDDIR="/home/student/openssh" \
+	OBJ="/home/student/openssh/regress" \
+	PATH="/home/student/openssh:${PATH}" \
+	TEST_ENV=MALLOC_OPTIONS="" \
+	TEST_MALLOC_OPTIONS="" \
+	TEST_SSH_SCP="/home/student/openssh/scp" \
+	TEST_SSH_SSH="/home/student/openssh/ssh" \
+	TEST_SSH_SSHD=""/home/student/openssh/sshd"" \
+	TEST_SSH_SSHD_SESSION="/home/student/openssh/sshd-session" \
+	TEST_SSH_SSHD_AUTH="/home/student/openssh/sshd-auth" \
+	TEST_SSH_SSHAGENT="/home/student/openssh/ssh-agent" \
+	TEST_SSH_SSHADD="/home/student/openssh/ssh-add" \
+	TEST_SSH_SSHKEYGEN="/home/student/openssh/ssh-keygen" \
+	TEST_SSH_SSHPKCS11HELPER="/home/student/openssh/ssh-pkcs11-helper" \
+	TEST_SSH_SSHKEYSCAN="/home/student/openssh/ssh-keyscan" \
+	TEST_SSH_SFTP="/home/student/openssh/sftp" \
+	TEST_SSH_PKCS11_HELPER="/home/student/openssh/ssh-pkcs11-helper" \
+	TEST_SSH_SK_HELPER="/home/student/openssh/ssh-sk-helper" \
+	TEST_SSH_SFTPSERVER="/home/student/openssh/sftp-server" \
+	TEST_SSH_MODULI_FILE="/home/student/openssh/moduli" \
+	TEST_SSH_PLINK="" \
+	TEST_SSH_PUTTYGEN="" \
+	TEST_SSH_CONCH="" \
+	TEST_SSH_DROPBEAR="" \
+	TEST_SSH_DROPBEARKEY="" \
+	TEST_SSH_DROPBEARCONVERT="" \
+	TEST_SSH_DBCLIENT="" \
+	TEST_SSH_TMUX="/usr/bin/tmux" \
+	TEST_SSH_IPV6="yes" \
+	TEST_SSH_UTF8="no" \
+	TEST_SHELL="sh" \
+	EXEEXT="" \
+	file-tests && echo all file-tests passed
+make[1]: Entering directory '/home/student/openssh/regress'
+set -xe ; if /home/student/openssh/ssh -Q key | grep -q "^ssh-rsa" ; then \
+	/home/student/openssh/ssh-keygen -if /home/student/openssh/regress/rsa_ssh2.prv | diff - /home/student/openssh/regress/rsa_openssh.prv ; \
+	tr '\n' '\r' </home/student/openssh/regress/rsa_ssh2.prv > /home/student/openssh/regress/rsa_ssh2_cr.prv ; \
+	/home/student/openssh/ssh-keygen -if /home/student/openssh/regress/rsa_ssh2_cr.prv | diff - /home/student/openssh/regress/rsa_openssh.prv ; \
+	awk '{print $0 "\r"}' /home/student/openssh/regress/rsa_ssh2.prv > /home/student/openssh/regress/rsa_ssh2_crnl.prv ; \
+	/home/student/openssh/ssh-keygen -if /home/student/openssh/regress/rsa_ssh2_crnl.prv | diff - /home/student/openssh/regress/rsa_openssh.prv ; \
+fi
++ /home/student/openssh/ssh -Q key
++ grep -q ^ssh-rsa
++ /home/student/openssh/ssh-keygen -if /home/student/openssh/regress/rsa_ssh2.prv
++ diff - /home/student/openssh/regress/rsa_openssh.prv
++ tr \n \r
++ /home/student/openssh/ssh-keygen -if /home/student/openssh/regress/rsa_ssh2_cr.prv
++ diff - /home/student/openssh/regress/rsa_openssh.prv
++ awk {print $0 "\r"} /home/student/openssh/regress/rsa_ssh2.prv
++ /home/student/openssh/ssh-keygen -if /home/student/openssh/regress/rsa_ssh2_crnl.prv
++ diff - /home/student/openssh/regress/rsa_openssh.prv
+set -xe ; if /home/student/openssh/ssh -Q key | grep -q "^ssh-rsa" ; then \
+	cat /home/student/openssh/regress/rsa_openssh.prv > /home/student/openssh/regress/t2.out ; \
+	chmod 600 /home/student/openssh/regress/t2.out ; \
+	/home/student/openssh/ssh-keygen -yf /home/student/openssh/regress/t2.out | diff - /home/student/openssh/regress/rsa_openssh.pub ; \
+fi
++ grep -q ^ssh-rsa
++ /home/student/openssh/ssh -Q key
++ cat /home/student/openssh/regress/rsa_openssh.prv
++ chmod 600 /home/student/openssh/regress/t2.out
++ /home/student/openssh/ssh-keygen -yf /home/student/openssh/regress/t2.out
++ diff - /home/student/openssh/regress/rsa_openssh.pub
+set -xe ; if /home/student/openssh/ssh -Q key | grep -q "^ssh-rsa" ; then \
+	/home/student/openssh/ssh-keygen -ef /home/student/openssh/regress/rsa_openssh.pub >/home/student/openssh/regress/t3.out ; \
+	/home/student/openssh/ssh-keygen -if /home/student/openssh/regress/t3.out | diff - /home/student/openssh/regress/rsa_openssh.pub ; \
+fi
++ /home/student/openssh/ssh -Q key
++ grep -q ^ssh-rsa
++ /home/student/openssh/ssh-keygen -ef /home/student/openssh/regress/rsa_openssh.pub
++ /home/student/openssh/ssh-keygen -if /home/student/openssh/regress/t3.out
++ diff - /home/student/openssh/regress/rsa_openssh.pub
+set -xe ; if /home/student/openssh/ssh -Q key | grep -q "^ssh-rsa" ; then \
+	/home/student/openssh/ssh-keygen -E md5 -lf /home/student/openssh/regress/rsa_openssh.pub |\
+		awk '{print $2}' | diff - /home/student/openssh/regress/t4.ok ; \
+fi
++ /home/student/openssh/ssh -Q key
++ grep -q ^ssh-rsa
++ /home/student/openssh/ssh-keygen -E md5 -lf /home/student/openssh/regress/rsa_openssh.pub
++ awk {print $2}
++ diff - /home/student/openssh/regress/t4.ok
+set -xe ; if /home/student/openssh/ssh -Q key | grep -q "^ssh-rsa" ; then \
+	/home/student/openssh/ssh-keygen -Bf /home/student/openssh/regress/rsa_openssh.pub |\
+		awk '{print $2}' | diff - /home/student/openssh/regress/t5.ok ; \
+fi
++ grep -q ^ssh-rsa
++ /home/student/openssh/ssh -Q key
++ /home/student/openssh/ssh-keygen -Bf /home/student/openssh/regress/rsa_openssh.pub
++ awk {print $2}
++ diff - /home/student/openssh/regress/t5.ok
+set -xe ; if /home/student/openssh/ssh -Q key | grep -q "^ssh-rsa" ; then \
+	/home/student/openssh/ssh-keygen -lf /home/student/openssh/regress/t7.out > /dev/null ; \
+	/home/student/openssh/ssh-keygen -Bf /home/student/openssh/regress/t7.out > /dev/null ; \
+fi
++ /home/student/openssh/ssh -Q key
++ grep -q ^ssh-rsa
++ /home/student/openssh/ssh-keygen -lf /home/student/openssh/regress/t7.out
++ /home/student/openssh/ssh-keygen -Bf /home/student/openssh/regress/t7.out
+! /home/student/openssh/ssh -Q key-plain | grep ecdsa >/dev/null || \
+/home/student/openssh/ssh-keygen -lf /home/student/openssh/regress/t9.out > /dev/null
+! /home/student/openssh/ssh -Q key-plain | grep ecdsa >/dev/null || \
+/home/student/openssh/ssh-keygen -Bf /home/student/openssh/regress/t9.out > /dev/null
+/home/student/openssh/ssh-keygen -lf /home/student/openssh/regress/t10.out > /dev/null
+/home/student/openssh/ssh-keygen -Bf /home/student/openssh/regress/t10.out > /dev/null
+set -xe ; if /home/student/openssh/ssh -Q key | grep -q "^ssh-rsa" ; then \
+	/home/student/openssh/ssh-keygen -E sha256 -lf /home/student/openssh/regress/rsa_openssh.pub |\
+		awk '{print $2}' | diff - /home/student/openssh/regress/t11.ok ; \
+fi
++ + grep -q ^ssh-rsa
+/home/student/openssh/ssh -Q key
++ /home/student/openssh/ssh-keygen -E sha256 -lf /home/student/openssh/regress/rsa_openssh.pub
++ awk {print $2}
++ diff - /home/student/openssh/regress/t11.ok
+/home/student/openssh/ssh-keygen -lf /home/student/openssh/regress/t12.out.pub | grep test-comment-1234 >/dev/null
+make[1]: Leaving directory '/home/student/openssh/regress'
+all file-tests passed
+cd ./regress || exit $?; \
+AWK='mawk' \
+EGREP='/usr/bin/grep -E' \
+OPENSSL_BIN='/usr/bin/openssl' \
+make \
+	.CURDIR="/home/student/openssh/regress" \
+	.OBJDIR="/home/student/openssh/regress" \
+	BUILDDIR="/home/student/openssh" \
+	OBJ="/home/student/openssh/regress" \
+	PATH="/home/student/openssh:${PATH}" \
+	TEST_ENV=MALLOC_OPTIONS="" \
+	TEST_MALLOC_OPTIONS="" \
+	TEST_SSH_SCP="/home/student/openssh/scp" \
+	TEST_SSH_SSH="/home/student/openssh/ssh" \
+	TEST_SSH_SSHD=""/home/student/openssh/sshd"" \
+	TEST_SSH_SSHD_SESSION="/home/student/openssh/sshd-session" \
+	TEST_SSH_SSHD_AUTH="/home/student/openssh/sshd-auth" \
+	TEST_SSH_SSHAGENT="/home/student/openssh/ssh-agent" \
+	TEST_SSH_SSHADD="/home/student/openssh/ssh-add" \
+	TEST_SSH_SSHKEYGEN="/home/student/openssh/ssh-keygen" \
+	TEST_SSH_SSHPKCS11HELPER="/home/student/openssh/ssh-pkcs11-helper" \
+	TEST_SSH_SSHKEYSCAN="/home/student/openssh/ssh-keyscan" \
+	TEST_SSH_SFTP="/home/student/openssh/sftp" \
+	TEST_SSH_PKCS11_HELPER="/home/student/openssh/ssh-pkcs11-helper" \
+	TEST_SSH_SK_HELPER="/home/student/openssh/ssh-sk-helper" \
+	TEST_SSH_SFTPSERVER="/home/student/openssh/sftp-server" \
+	TEST_SSH_MODULI_FILE="/home/student/openssh/moduli" \
+	TEST_SSH_PLINK="" \
+	TEST_SSH_PUTTYGEN="" \
+	TEST_SSH_CONCH="" \
+	TEST_SSH_DROPBEAR="" \
+	TEST_SSH_DROPBEARKEY="" \
+	TEST_SSH_DROPBEARCONVERT="" \
+	TEST_SSH_DBCLIENT="" \
+	TEST_SSH_TMUX="/usr/bin/tmux" \
+	TEST_SSH_IPV6="yes" \
+	TEST_SSH_UTF8="no" \
+	TEST_SHELL="sh" \
+	EXEEXT="" \
+	t-exec && echo all t-exec passed
+make[1]: Entering directory '/home/student/openssh/regress'
+run test connect.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok simple connect
+run test proxy-connect.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+plain username comp=no
+plain username comp=yes
+username with style
+ok proxy connect
+run test sshfp-connect.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: TEST_SSH_SSHFP_DOMAIN not set.
+run test connect-privsep.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok proxy connect with privsep
+run test connect-uri.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+uri connect: no trailing slash
+uri connect: trailing slash
+uri connect: with path name
+ok uri connect
+run test proto-version.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok sshd version with different protocol combinations
+run test proto-mismatch.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok protocol version mismatch
+run test exit-status.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test remote exit status: status 0
+test remote exit status: status 1
+test remote exit status: status 4
+test remote exit status: status 5
+test remote exit status: status 44
+ok remote exit status
+run test exit-status-signal.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok exit status on signal
+run test envpass.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test environment passing: pass env, don't accept
+test environment passing: setenv, don't accept
+test environment passing: don't pass env, accept
+test environment passing: pass single env, accept single env
+test environment passing: pass multiple env, accept multiple env
+test environment passing: setenv, accept
+test environment passing: setenv, first match wins
+test environment passing: server setenv wins
+test environment passing: server setenv wins
+ok environment passing
+run test transfer.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok transfer data
+run test banner.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test banner: missing banner file
+test banner: size 0
+test banner: size 10
+test banner: size 100
+test banner: size 1000
+test banner: size 10000
+test banner: size 100000
+test banner: suppress banner (-q)
+ok banner
+skip test rekey.sh
+run test dhgex.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+dhgex bits 3072 diffie-hellman-group-exchange-sha1 3des-cbc
+dhgex bits 3072 diffie-hellman-group-exchange-sha256 3des-cbc
+dhgex bits 3072 diffie-hellman-group-exchange-sha1 aes128-cbc
+dhgex bits 3072 diffie-hellman-group-exchange-sha256 aes128-cbc
+dhgex bits 3072 diffie-hellman-group-exchange-sha1 aes128-ctr
+dhgex bits 3072 diffie-hellman-group-exchange-sha256 aes128-ctr
+dhgex bits 3072 diffie-hellman-group-exchange-sha1 aes128-gcm@openssh.com
+dhgex bits 3072 diffie-hellman-group-exchange-sha256 aes128-gcm@openssh.com
+dhgex bits 7680 diffie-hellman-group-exchange-sha1 aes192-cbc
+dhgex bits 7680 diffie-hellman-group-exchange-sha256 aes192-cbc
+dhgex bits 7680 diffie-hellman-group-exchange-sha1 aes192-ctr
+dhgex bits 7680 diffie-hellman-group-exchange-sha256 aes192-ctr
+dhgex bits 8192 diffie-hellman-group-exchange-sha1 aes256-cbc
+dhgex bits 8192 diffie-hellman-group-exchange-sha256 aes256-cbc
+dhgex bits 8192 diffie-hellman-group-exchange-sha1 aes256-ctr
+dhgex bits 8192 diffie-hellman-group-exchange-sha256 aes256-ctr
+dhgex bits 8192 diffie-hellman-group-exchange-sha1 aes256-gcm@openssh.com
+dhgex bits 8192 diffie-hellman-group-exchange-sha256 aes256-gcm@openssh.com
+dhgex bits 8192 diffie-hellman-group-exchange-sha1 chacha20-poly1305@openssh.com
+dhgex bits 8192 diffie-hellman-group-exchange-sha256 chacha20-poly1305@openssh.com
+ok dhgex
+run test stderr-data.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test stderr data transfer: ()
+test stderr data transfer: (-n)
+ok stderr data transfer
+run test stderr-after-eof.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok stderr data after eof
+run test broken-pipe.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok broken pipe test
+run test try-ciphers.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test try ciphers: cipher 3des-cbc mac hmac-sha1
+test try ciphers: cipher 3des-cbc mac hmac-sha1-96
+test try ciphers: cipher 3des-cbc mac hmac-sha2-256
+test try ciphers: cipher 3des-cbc mac hmac-sha2-512
+test try ciphers: cipher 3des-cbc mac hmac-md5
+test try ciphers: cipher 3des-cbc mac hmac-md5-96
+test try ciphers: cipher 3des-cbc mac umac-64@openssh.com
+test try ciphers: cipher 3des-cbc mac umac-128@openssh.com
+test try ciphers: cipher 3des-cbc mac hmac-sha1-etm@openssh.com
+test try ciphers: cipher 3des-cbc mac hmac-sha1-96-etm@openssh.com
+test try ciphers: cipher 3des-cbc mac hmac-sha2-256-etm@openssh.com
+test try ciphers: cipher 3des-cbc mac hmac-sha2-512-etm@openssh.com
+test try ciphers: cipher 3des-cbc mac hmac-md5-etm@openssh.com
+test try ciphers: cipher 3des-cbc mac hmac-md5-96-etm@openssh.com
+test try ciphers: cipher 3des-cbc mac umac-64-etm@openssh.com
+test try ciphers: cipher 3des-cbc mac umac-128-etm@openssh.com
+test try ciphers: cipher aes128-cbc mac hmac-sha1
+test try ciphers: cipher aes128-cbc mac hmac-sha1-96
+test try ciphers: cipher aes128-cbc mac hmac-sha2-256
+test try ciphers: cipher aes128-cbc mac hmac-sha2-512
+test try ciphers: cipher aes128-cbc mac hmac-md5
+test try ciphers: cipher aes128-cbc mac hmac-md5-96
+test try ciphers: cipher aes128-cbc mac umac-64@openssh.com
+test try ciphers: cipher aes128-cbc mac umac-128@openssh.com
+test try ciphers: cipher aes128-cbc mac hmac-sha1-etm@openssh.com
+test try ciphers: cipher aes128-cbc mac hmac-sha1-96-etm@openssh.com
+test try ciphers: cipher aes128-cbc mac hmac-sha2-256-etm@openssh.com
+test try ciphers: cipher aes128-cbc mac hmac-sha2-512-etm@openssh.com
+test try ciphers: cipher aes128-cbc mac hmac-md5-etm@openssh.com
+test try ciphers: cipher aes128-cbc mac hmac-md5-96-etm@openssh.com
+test try ciphers: cipher aes128-cbc mac umac-64-etm@openssh.com
+test try ciphers: cipher aes128-cbc mac umac-128-etm@openssh.com
+test try ciphers: cipher aes192-cbc mac hmac-sha1
+test try ciphers: cipher aes192-cbc mac hmac-sha1-96
+test try ciphers: cipher aes192-cbc mac hmac-sha2-256
+test try ciphers: cipher aes192-cbc mac hmac-sha2-512
+test try ciphers: cipher aes192-cbc mac hmac-md5
+test try ciphers: cipher aes192-cbc mac hmac-md5-96
+test try ciphers: cipher aes192-cbc mac umac-64@openssh.com
+test try ciphers: cipher aes192-cbc mac umac-128@openssh.com
+test try ciphers: cipher aes192-cbc mac hmac-sha1-etm@openssh.com
+test try ciphers: cipher aes192-cbc mac hmac-sha1-96-etm@openssh.com
+test try ciphers: cipher aes192-cbc mac hmac-sha2-256-etm@openssh.com
+test try ciphers: cipher aes192-cbc mac hmac-sha2-512-etm@openssh.com
+test try ciphers: cipher aes192-cbc mac hmac-md5-etm@openssh.com
+test try ciphers: cipher aes192-cbc mac hmac-md5-96-etm@openssh.com
+test try ciphers: cipher aes192-cbc mac umac-64-etm@openssh.com
+test try ciphers: cipher aes192-cbc mac umac-128-etm@openssh.com
+test try ciphers: cipher aes256-cbc mac hmac-sha1
+test try ciphers: cipher aes256-cbc mac hmac-sha1-96
+test try ciphers: cipher aes256-cbc mac hmac-sha2-256
+test try ciphers: cipher aes256-cbc mac hmac-sha2-512
+test try ciphers: cipher aes256-cbc mac hmac-md5
+test try ciphers: cipher aes256-cbc mac hmac-md5-96
+test try ciphers: cipher aes256-cbc mac umac-64@openssh.com
+test try ciphers: cipher aes256-cbc mac umac-128@openssh.com
+test try ciphers: cipher aes256-cbc mac hmac-sha1-etm@openssh.com
+test try ciphers: cipher aes256-cbc mac hmac-sha1-96-etm@openssh.com
+test try ciphers: cipher aes256-cbc mac hmac-sha2-256-etm@openssh.com
+test try ciphers: cipher aes256-cbc mac hmac-sha2-512-etm@openssh.com
+test try ciphers: cipher aes256-cbc mac hmac-md5-etm@openssh.com
+test try ciphers: cipher aes256-cbc mac hmac-md5-96-etm@openssh.com
+test try ciphers: cipher aes256-cbc mac umac-64-etm@openssh.com
+test try ciphers: cipher aes256-cbc mac umac-128-etm@openssh.com
+test try ciphers: cipher aes128-ctr mac hmac-sha1
+test try ciphers: cipher aes128-ctr mac hmac-sha1-96
+test try ciphers: cipher aes128-ctr mac hmac-sha2-256
+test try ciphers: cipher aes128-ctr mac hmac-sha2-512
+test try ciphers: cipher aes128-ctr mac hmac-md5
+test try ciphers: cipher aes128-ctr mac hmac-md5-96
+test try ciphers: cipher aes128-ctr mac umac-64@openssh.com
+test try ciphers: cipher aes128-ctr mac umac-128@openssh.com
+test try ciphers: cipher aes128-ctr mac hmac-sha1-etm@openssh.com
+test try ciphers: cipher aes128-ctr mac hmac-sha1-96-etm@openssh.com
+test try ciphers: cipher aes128-ctr mac hmac-sha2-256-etm@openssh.com
+test try ciphers: cipher aes128-ctr mac hmac-sha2-512-etm@openssh.com
+test try ciphers: cipher aes128-ctr mac hmac-md5-etm@openssh.com
+test try ciphers: cipher aes128-ctr mac hmac-md5-96-etm@openssh.com
+test try ciphers: cipher aes128-ctr mac umac-64-etm@openssh.com
+test try ciphers: cipher aes128-ctr mac umac-128-etm@openssh.com
+test try ciphers: cipher aes192-ctr mac hmac-sha1
+test try ciphers: cipher aes192-ctr mac hmac-sha1-96
+test try ciphers: cipher aes192-ctr mac hmac-sha2-256
+test try ciphers: cipher aes192-ctr mac hmac-sha2-512
+test try ciphers: cipher aes192-ctr mac hmac-md5
+test try ciphers: cipher aes192-ctr mac hmac-md5-96
+test try ciphers: cipher aes192-ctr mac umac-64@openssh.com
+test try ciphers: cipher aes192-ctr mac umac-128@openssh.com
+test try ciphers: cipher aes192-ctr mac hmac-sha1-etm@openssh.com
+test try ciphers: cipher aes192-ctr mac hmac-sha1-96-etm@openssh.com
+test try ciphers: cipher aes192-ctr mac hmac-sha2-256-etm@openssh.com
+test try ciphers: cipher aes192-ctr mac hmac-sha2-512-etm@openssh.com
+test try ciphers: cipher aes192-ctr mac hmac-md5-etm@openssh.com
+test try ciphers: cipher aes192-ctr mac hmac-md5-96-etm@openssh.com
+test try ciphers: cipher aes192-ctr mac umac-64-etm@openssh.com
+test try ciphers: cipher aes192-ctr mac umac-128-etm@openssh.com
+test try ciphers: cipher aes256-ctr mac hmac-sha1
+test try ciphers: cipher aes256-ctr mac hmac-sha1-96
+test try ciphers: cipher aes256-ctr mac hmac-sha2-256
+test try ciphers: cipher aes256-ctr mac hmac-sha2-512
+test try ciphers: cipher aes256-ctr mac hmac-md5
+test try ciphers: cipher aes256-ctr mac hmac-md5-96
+test try ciphers: cipher aes256-ctr mac umac-64@openssh.com
+test try ciphers: cipher aes256-ctr mac umac-128@openssh.com
+test try ciphers: cipher aes256-ctr mac hmac-sha1-etm@openssh.com
+test try ciphers: cipher aes256-ctr mac hmac-sha1-96-etm@openssh.com
+test try ciphers: cipher aes256-ctr mac hmac-sha2-256-etm@openssh.com
+test try ciphers: cipher aes256-ctr mac hmac-sha2-512-etm@openssh.com
+test try ciphers: cipher aes256-ctr mac hmac-md5-etm@openssh.com
+test try ciphers: cipher aes256-ctr mac hmac-md5-96-etm@openssh.com
+test try ciphers: cipher aes256-ctr mac umac-64-etm@openssh.com
+test try ciphers: cipher aes256-ctr mac umac-128-etm@openssh.com
+test try ciphers: cipher aes128-gcm@openssh.com mac hmac-sha1
+test try ciphers: cipher aes256-gcm@openssh.com mac hmac-sha1
+test try ciphers: cipher chacha20-poly1305@openssh.com mac hmac-sha1
+ok try ciphers
+run test yes-head.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok yes pipe head
+run test login-timeout.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok connect after login grace timeout
+skip test agent.sh
+run test agent-getpeereid.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: need SUDO to switch to uid nobody
+run test agent-timeout.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok agent timeout test
+run test agent-ptrace.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+skipped (SUDO not set)
+run test agent-subprocess.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok agent subprocess
+run test keyscan.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok keyscan
+run test keygen-change.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok change passphrase for key
+run test keygen-comment.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok Comment extraction from private key
+run test keygen-convert.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok convert keys
+run test keygen-knownhosts.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+/home/student/openssh/regress/kh.hosts updated.
+Original contents retained as /home/student/openssh/regress/kh.hosts.old
+/home/student/openssh/regress/kh.hosts updated.
+Original contents retained as /home/student/openssh/regress/kh.hosts.old
+/home/student/openssh/regress/kh.hosts updated.
+Original contents retained as /home/student/openssh/regress/kh.hosts.old
+/home/student/openssh/regress/kh.hosts updated.
+Original contents retained as /home/student/openssh/regress/kh.hosts.old
+/home/student/openssh/regress/kh.hashed updated.
+Original contents retained as /home/student/openssh/regress/kh.hashed.old
+ok ssh-keygen known_hosts
+run test keygen-moduli.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok keygen moduli
+run test keygen-sshfp.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok keygen-sshfp
+run test key-options.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+key option command="echo bar"
+key option no-pty,command="echo bar"
+key option pty default
+key option pty no-pty
+key option pty restrict
+key option pty restrict,pty
+key option environment
+key option from="127.0.0.1"
+key option from="127.0.0.0/8"
+key option expiry-time default
+key option expiry-time invalid
+key option expiry-time expired
+key option expiry-time valid-64b
+ok key options
+run test scp.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+scp: scp mode: simple copy local file to local file
+scp: scp mode: simple copy local file to remote file
+scp: scp mode: simple copy remote file to local file
+scp: scp mode: copy local file to remote file in place
+scp: scp mode: copy remote file to local file in place
+scp: scp mode: copy local file to remote file clobber
+-rw-rw-r-- 1 student student 4085816 Nov 18 12:04 /home/student/openssh/regress/copy
+-rw-r--r-- 1 student student 4085816 Nov 18 12:04 /home/student/openssh/regress/data
+scp: scp mode: copy remote file to local file clobber
+scp: scp mode: simple copy local file to remote dir
+scp: scp mode: simple copy local file to local dir
+scp: scp mode: simple copy remote file to local dir
+scp: scp mode: recursive local dir to remote dir
+scp: scp mode: recursive local dir to local dir
+scp: scp mode: recursive remote dir to local dir
+scp: scp mode: unmatched glob file local->remote
+scp: scp mode: unmatched glob file remote->local
+scp: scp mode: unmatched glob dir recursive local->remote
+scp: scp mode: unmatched glob dir recursive remote->local
+scp: scp mode: shell metacharacters
+scp: scp mode: disallow bad server #0
+scp: scp mode: disallow bad server #1
+scp: scp mode: disallow bad server #2
+scp: scp mode: disallow bad server #3
+scp: scp mode: disallow bad server #4
+scp: scp mode: disallow bad server #5
+scp: scp mode: disallow bad server #6
+scp: scp mode: disallow bad server #7
+scp: scp mode: detect non-directory target
+/home/student/openssh/regress/copy2: Not a directory
+scp: sftp mode: simple copy local file to local file
+scp: sftp mode: simple copy local file to remote file
+scp: sftp mode: simple copy remote file to local file
+scp: sftp mode: copy local file to remote file in place
+scp: sftp mode: copy remote file to local file in place
+scp: sftp mode: copy local file to remote file clobber
+-rw-rw-r-- 1 student student 4085816 Nov 18 12:04 /home/student/openssh/regress/copy
+-rw-r--r-- 1 student student 4085816 Nov 18 12:04 /home/student/openssh/regress/data
+scp: sftp mode: copy remote file to local file clobber
+scp: sftp mode: simple copy local file to remote dir
+scp: sftp mode: simple copy local file to local dir
+scp: sftp mode: simple copy remote file to local dir
+scp: sftp mode: recursive local dir to remote dir
+scp: sftp mode: recursive local dir to local dir
+scp: sftp mode: recursive remote dir to local dir
+scp: sftp mode: unmatched glob file local->remote
+scp: sftp mode: unmatched glob file remote->local
+scp: sftp mode: unmatched glob dir recursive local->remote
+scp: sftp mode: unmatched glob dir recursive remote->local
+scp: sftp mode: shell metacharacters
+scp: sftp mode: disallow bad server #0
+scp: sftp mode: disallow bad server #1
+scp: sftp mode: disallow bad server #2
+scp: sftp mode: disallow bad server #3
+scp: sftp mode: disallow bad server #4
+scp: sftp mode: disallow bad server #5
+scp: sftp mode: disallow bad server #6
+scp: sftp mode: disallow bad server #7
+scp: sftp mode: detect non-directory target
+/home/student/openssh/regress/copy2: Not a directory
+scp: sftp mode: recursive local .. to remote dir
+scp: sftp mode: recursive remote .. to local dir
+ok scp
+run test scp3.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+scp3: scp mode: simple copy remote file to remote file
+scp3: scp mode: simple copy remote file to remote dir
+scp3: scp mode: recursive remote dir to remote dir
+scp3: scp mode: detect non-directory target
+scp3: sftp mode: simple copy remote file to remote file
+scp3: sftp mode: simple copy remote file to remote dir
+scp3: sftp mode: recursive remote dir to remote dir
+scp3: sftp mode: detect non-directory target
+/home/student/openssh/scp: /home/student/openssh/regress/copy2: destination is not a directory
+/home/student/openssh/scp: /home/student/openssh/regress/copy2: destination is not a directory
+scp3: sftp mode: recursive ..
+ok scp3
+run test scp-uri.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+scp-uri: scp mode: simple copy local file to remote file
+scp-uri: scp mode: simple copy remote file to local file
+scp-uri: scp mode: simple copy local file to remote dir
+scp-uri: scp mode: simple copy remote file to local dir
+scp-uri: scp mode: recursive local dir to remote dir
+scp-uri: scp mode: recursive remote dir to local dir
+scp-uri: sftp mode: simple copy local file to remote file
+scp-uri: sftp mode: simple copy remote file to local file
+scp-uri: sftp mode: simple copy local file to remote dir
+scp-uri: sftp mode: simple copy remote file to local dir
+scp-uri: sftp mode: recursive local dir to remote dir
+scp-uri: sftp mode: recursive remote dir to local dir
+ok scp-uri
+run test sftp.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test basic sftp put/get: buffer_size 5 num_requests 1
+test basic sftp put/get: buffer_size 5 num_requests 2
+test basic sftp put/get: buffer_size 5 num_requests 10
+test basic sftp put/get: buffer_size 1000 num_requests 1
+test basic sftp put/get: buffer_size 1000 num_requests 2
+test basic sftp put/get: buffer_size 1000 num_requests 10
+test basic sftp put/get: buffer_size 32000 num_requests 1
+test basic sftp put/get: buffer_size 32000 num_requests 2
+test basic sftp put/get: buffer_size 32000 num_requests 10
+test basic sftp put/get: buffer_size 64000 num_requests 1
+test basic sftp put/get: buffer_size 64000 num_requests 2
+test basic sftp put/get: buffer_size 64000 num_requests 10
+ok basic sftp put/get
+run test sftp-chroot.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: need SUDO to create file in /var/run, test won't work without
+run test sftp-cmds.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+sftp commands: lls
+sftp commands: lls w/path
+sftp commands: ls
+sftp commands: shell
+sftp commands: pwd
+sftp commands: lpwd
+sftp commands: quit
+sftp commands: help
+sftp commands: get
+sftp commands: get quoted
+sftp commands: get filename with quotes
+sftp commands: get filename with spaces
+sftp commands: get filename with glob metacharacters
+sftp commands: get to directory
+sftp commands: glob get to directory
+sftp commands: get to local dir
+sftp commands: glob get to local dir
+sftp commands: get recursive absolute
+sftp commands: get recursive relative src
+sftp commands: get relative ..
+sftp commands: get recursive relative ..
+sftp commands: put
+sftp commands: put filename with quotes
+sftp commands: put filename with spaces
+sftp commands: put to directory
+sftp commands: glob put to directory
+sftp commands: put to local dir
+sftp commands: glob put to local dir
+sftp commands: put recursive absolute
+sftp commands: put recursive relative src
+sftp commands: put recursive ..
+sftp commands: put recursive .. relative
+sftp commands: rename
+sftp commands: rename directory
+sftp commands: ln
+sftp commands: ln -s
+sftp commands: cp
+sftp commands: mkdir
+sftp commands: chdir
+sftp commands: rmdir
+sftp commands: lmkdir
+sftp commands: lchdir
+ok sftp commands
+run test sftp-badcmds.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+sftp invalid commands: get nonexistent
+sftp invalid commands: glob get to nonexistent directory
+sftp invalid commands: put nonexistent
+sftp invalid commands: glob put to nonexistent directory
+sftp invalid commands: rename nonexistent
+sftp invalid commands: rename target exists (directory)
+sftp invalid commands: glob put files to local file
+ok sftp invalid commands
+run test sftp-batch.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+sftp batchfile: good commands
+sftp batchfile: bad commands
+sftp batchfile: comments and blanks
+sftp batchfile: junk command
+ok sftp batchfile
+run test sftp-glob.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+sftp glob: file glob
+sftp glob: dir glob
+sftp glob: quoted glob
+sftp glob: escaped glob
+sftp glob: escaped quote
+sftp glob: quoted quote
+sftp glob: single-quoted quote
+sftp glob: escaped space
+sftp glob: quoted space
+sftp glob: escaped slash
+sftp glob: quoted slash
+sftp glob: escaped slash at EOL
+sftp glob: quoted slash at EOL
+sftp glob: escaped slash+quote
+sftp glob: quoted slash+quote
+ok sftp glob
+run test sftp-perm.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+sftp permissions: read-only upload
+sftp permissions: read-only setstat
+sftp permissions: read-only rm
+sftp permissions: read-only mkdir
+sftp permissions: read-only rmdir
+sftp permissions: read-only posix-rename
+sftp permissions: read-only oldrename
+sftp permissions: read-only symlink
+sftp permissions: read-only hardlink
+sftp permissions: explicit open
+sftp permissions: explicit read
+sftp permissions: explicit write
+sftp permissions: explicit lstat
+sftp permissions: explicit opendir
+sftp permissions: explicit readdir
+sftp permissions: explicit setstat
+sftp permissions: explicit remove
+sftp permissions: explicit mkdir
+sftp permissions: explicit rmdir
+sftp permissions: explicit rename
+sftp permissions: explicit symlink
+sftp permissions: explicit hardlink
+sftp permissions: explicit statvfs
+ok sftp permissions
+run test sftp-resume.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+sftp resume: put
+sftp resume: get
+ok sftp resume
+run test sftp-uri.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+sftp-uri: non-interactive fetch to local file
+sftp-uri: non-interactive fetch to local dir
+sftp-uri: put to remote directory (trailing slash)
+sftp-uri: put to remote directory (no slash)
+ok sftp-uri
+run test reconfigure.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok simple connect after reconfigure
+run test dynamic-forward.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test -D forwarding
+test -R forwarding
+PermitRemoteOpen=any
+PermitRemoteOpen=none
+PermitRemoteOpen=explicit
+PermitRemoteOpen=disallowed
+ok dynamic forwarding
+run test forwarding.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok local and remote forwarding
+run test multiplex.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test connection multiplexing: setenv
+test connection multiplexing: envpass
+test connection multiplexing: transfer 
+test connection multiplexing: transfer -Oproxy
+test connection multiplexing: forward
+test connection multiplexing: status 0 ()
+test connection multiplexing: status 0 (-Oproxy)
+test connection multiplexing: status 1 ()
+test connection multiplexing: status 1 (-Oproxy)
+test connection multiplexing: status 4 ()
+test connection multiplexing: status 4 (-Oproxy)
+test connection multiplexing: status 5 ()
+test connection multiplexing: status 5 (-Oproxy)
+test connection multiplexing: status 44 ()
+test connection multiplexing: status 44 (-Oproxy)
+test connection multiplexing: cmd check
+test connection multiplexing: cmd forward local (TCP)
+test connection multiplexing: cmd forward remote (TCP)
+test connection multiplexing: cmd forward local (UNIX)
+test connection multiplexing: cmd forward remote (UNIX)
+test connection multiplexing: cmd conninfo
+test connection multiplexing: cmd exit
+test connection multiplexing: cmd stop
+test connection multiplexing: cmd conninfo algos
+test connection multiplexing: cmd conninfo compression
+ok connection multiplexing
+run test reexec.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test config passing
+test reexec fallback
+ok reexec tests
+run test brokenkeys.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok broken keys
+run test sshcfgparse.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+reparse minimal config
+ssh -W opts
+user first match
+pubkeyacceptedalgorithms
+agentforwarding
+command line override
+ok ssh config parse
+run test cfgparse.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+reparse minimal config
+reparse regress config
+listenaddress order
+maxstartups idempotent
+ok sshd config parse
+run test cfgmatch.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok sshd_config match
+run test cfgmatchlisten.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok sshd_config matchlisten
+run test percent.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+percent expansions matchexec percent
+percent expansions localcommand percent
+percent expansions remotecommand percent
+percent expansions controlpath percent
+percent expansions identityagent percent
+percent expansions forwardagent percent
+percent expansions localforward percent
+percent expansions remoteforward percent
+percent expansions revokedhostkeys percent
+percent expansions user percent
+percent expansions setenv percent
+percent expansions userknownhostsfile percent
+percent expansions controlpath dollar
+percent expansions identityagent dollar
+percent expansions forwardagent dollar
+percent expansions localforward dollar
+percent expansions remoteforward dollar
+percent expansions setenv dollar
+percent expansions userknownhostsfile dollar
+percent expansions controlpath tilde
+percent expansions identityagent tilde
+percent expansions forwardagent tilde
+percent expansions user-l noexpand
+percent expansions user-at noexpand
+percent expansions user-l noenv
+remote username contains invalid characters
+percent expansions user-at noenv
+remote username contains invalid characters
+percent expansions user-l badchar
+remote username contains invalid characters
+percent expansions user-at badchar
+remote username contains invalid characters
+percent expansions user control-literal
+remote username contains invalid characters
+ok percent expansions
+run test addrmatch.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test first entry for user 192.168.0.1 somehost
+test negative match for user 192.168.30.1 somehost
+test no match for user 19.0.0.1 somehost
+test list middle for user 10.255.255.254 somehost
+test faked IP in hostname for user 192.168.30.1 192.168.0.1
+test bare IP4 address for user 1.1.1.1 somehost.example.com
+test localaddress for user 19.0.0.1 somehost
+test localport for user 19.0.0.1 somehost
+test bare IP6 address for user ::1 somehost.example.com
+test deny IPv6 for user ::2 somehost.example.com
+test IP6 negated for user ::3 somehost
+test IP6 no match for user ::4 somehost
+test IP6 network for user 2000::1 somehost
+test IP6 network for user 2001::1 somehost
+test IP6 localaddress for user ::5 somehost
+test IP6 localport for user ::5 somehost
+test invalid Match address 10.0.1.0/8
+test invalid Match localaddress 10.0.1.0/8
+test invalid Match address 10.0.0.1/24
+test invalid Match localaddress 10.0.0.1/24
+test invalid Match address 2000:aa:bb:01::/56
+test invalid Match localaddress 2000:aa:bb:01::/56
+ok address match
+run test localcommand.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test localcommand: proto  localcommand
+ok localcommand
+run test forcecommand.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+Connection closed.  
+Connection closed
+Connection closed.  
+Connection closed
+ok forced command
+run test portnum.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+port number parsing: invalid port 0
+port number parsing: invalid port 65536
+port number parsing: invalid port 131073
+port number parsing: invalid port 2000blah
+port number parsing: invalid port blah2000
+port number parsing: valid port 1
+port number parsing: valid port 22
+port number parsing: valid port 2222
+port number parsing: valid port 22222
+port number parsing: valid port 65535
+ok port number parsing
+run test keytype.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+keygen ed25519, 512 bits
+keygen ed25519-sk, n/a bits
+keygen mldsa44-ed25519, n/a bits
+keygen ecdsa, 256 bits
+keygen ecdsa, 384 bits
+keygen ecdsa, 521 bits
+keygen ecdsa-sk, n/a bits
+keygen rsa, 2048 bits
+keygen rsa, 3072 bits
+userkey ed25519-512, hostkey ed25519-512
+userkey ed25519-512, hostkey ed25519-512
+userkey ed25519-512, hostkey ed25519-512
+userkey ed25519-sk, hostkey ed25519-sk
+userkey ed25519-sk, hostkey ed25519-sk
+userkey ed25519-sk, hostkey ed25519-sk
+userkey mldsa44-ed25519, hostkey mldsa44-ed25519
+userkey mldsa44-ed25519, hostkey mldsa44-ed25519
+userkey mldsa44-ed25519, hostkey mldsa44-ed25519
+userkey ecdsa-256, hostkey ecdsa-256
+userkey ecdsa-256, hostkey ecdsa-256
+userkey ecdsa-256, hostkey ecdsa-256
+userkey ecdsa-384, hostkey ecdsa-384
+userkey ecdsa-384, hostkey ecdsa-384
+userkey ecdsa-384, hostkey ecdsa-384
+userkey ecdsa-521, hostkey ecdsa-521
+userkey ecdsa-521, hostkey ecdsa-521
+userkey ecdsa-521, hostkey ecdsa-521
+userkey ecdsa-sk, hostkey ecdsa-sk
+userkey ecdsa-sk, hostkey ecdsa-sk
+userkey ecdsa-sk, hostkey ecdsa-sk
+userkey rsa-2048, hostkey rsa-2048
+userkey rsa-2048, hostkey rsa-2048
+userkey rsa-2048, hostkey rsa-2048
+userkey rsa-3072, hostkey rsa-3072
+userkey rsa-3072, hostkey rsa-3072
+userkey rsa-3072, hostkey rsa-3072
+ok login with different key types
+skip test kextype.sh
+skip test cert-hostkey.sh
+skip test cert-userkey.sh
+run test host-expand.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok expand %h and %n
+skip test keys-command.sh
+run test forward-control.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+check_lfwd done (expecting Y): default configuration
+check_rfwd done (expecting Y): default configuration
+check_lfwd done (expecting Y): AllowTcpForwarding=yes
+check_rfwd done (expecting Y): AllowTcpForwarding=yes
+check_lfwd done (expecting N): AllowTcpForwarding=yes, !PermitOpen
+check_rfwd done (expecting Y): AllowTcpForwarding=yes, !PermitOpen
+check_lfwd done (expecting Y): AllowTcpForwarding=yes, PermitOpen
+check_rfwd done (expecting Y): AllowTcpForwarding=yes, PermitOpen
+check_lfwd done (expecting N): AllowTcpForwarding=yes, !permitopen
+check_rfwd done (expecting Y): AllowTcpForwarding=yes, !permitopen
+check_lfwd done (expecting Y): AllowTcpForwarding=yes, permitopen
+check_rfwd done (expecting Y): AllowTcpForwarding=yes, permitopen
+check_lfwd done (expecting N): AllowTcpForwarding=yes, no-port-forwarding
+check_rfwd done (expecting N): AllowTcpForwarding=yes, no-port-forwarding
+check_lfwd done (expecting N): AllowTcpForwarding=yes, restrict
+check_rfwd done (expecting N): AllowTcpForwarding=yes, restrict
+check_lfwd done (expecting Y): AllowTcpForwarding=yes, restrict,port-forwarding
+check_rfwd done (expecting Y): AllowTcpForwarding=yes, restrict,port-forwarding
+check_lfwd done (expecting Y): AllowTcpForwarding=local
+check_rfwd done (expecting N): AllowTcpForwarding=local
+check_lfwd done (expecting N): AllowTcpForwarding=local, !PermitOpen
+check_rfwd done (expecting N): AllowTcpForwarding=local, !PermitOpen
+check_lfwd done (expecting Y): AllowTcpForwarding=local, PermitOpen
+check_rfwd done (expecting N): AllowTcpForwarding=local, PermitOpen
+check_lfwd done (expecting N): AllowTcpForwarding=local, !permitopen
+check_rfwd done (expecting N): AllowTcpForwarding=local, !permitopen
+check_lfwd done (expecting Y): AllowTcpForwarding=local, permitopen
+check_rfwd done (expecting N): AllowTcpForwarding=local, permitopen
+check_lfwd done (expecting N): AllowTcpForwarding=local, no-port-forwarding
+check_rfwd done (expecting N): AllowTcpForwarding=local, no-port-forwarding
+check_lfwd done (expecting N): AllowTcpForwarding=local, restrict
+check_rfwd done (expecting N): AllowTcpForwarding=local, restrict
+check_lfwd done (expecting Y): AllowTcpForwarding=local, restrict,port-forwarding
+check_rfwd done (expecting N): AllowTcpForwarding=local, restrict,port-forwarding
+check_lfwd done (expecting N): AllowTcpForwarding=remote
+check_rfwd done (expecting Y): AllowTcpForwarding=remote
+check_lfwd done (expecting N): AllowTcpForwarding=remote, !PermitOpen
+check_rfwd done (expecting Y): AllowTcpForwarding=remote, !PermitOpen
+check_lfwd done (expecting N): AllowTcpForwarding=remote, PermitOpen
+check_rfwd done (expecting Y): AllowTcpForwarding=remote, PermitOpen
+check_lfwd done (expecting N): AllowTcpForwarding=remote, !permitopen
+check_rfwd done (expecting Y): AllowTcpForwarding=remote, !permitopen
+check_lfwd done (expecting N): AllowTcpForwarding=remote, permitopen
+check_rfwd done (expecting Y): AllowTcpForwarding=remote, permitopen
+check_lfwd done (expecting N): AllowTcpForwarding=remote, no-port-forwarding
+check_rfwd done (expecting N): AllowTcpForwarding=remote, no-port-forwarding
+check_lfwd done (expecting N): AllowTcpForwarding=remote, restrict
+check_rfwd done (expecting N): AllowTcpForwarding=remote, restrict
+check_lfwd done (expecting N): AllowTcpForwarding=remote, restrict,port-forwarding
+check_rfwd done (expecting Y): AllowTcpForwarding=remote, restrict,port-forwarding
+check_lfwd done (expecting N): AllowTcpForwarding=no
+check_rfwd done (expecting N): AllowTcpForwarding=no
+check_lfwd done (expecting N): AllowTcpForwarding=no, !PermitOpen
+check_rfwd done (expecting N): AllowTcpForwarding=no, !PermitOpen
+check_lfwd done (expecting N): AllowTcpForwarding=no, PermitOpen
+check_rfwd done (expecting N): AllowTcpForwarding=no, PermitOpen
+check_lfwd done (expecting N): AllowTcpForwarding=no, !permitopen
+check_rfwd done (expecting N): AllowTcpForwarding=no, !permitopen
+check_lfwd done (expecting N): AllowTcpForwarding=no, permitopen
+check_rfwd done (expecting N): AllowTcpForwarding=no, permitopen
+check_lfwd done (expecting N): AllowTcpForwarding=no, no-port-forwarding
+check_rfwd done (expecting N): AllowTcpForwarding=no, no-port-forwarding
+check_lfwd done (expecting N): AllowTcpForwarding=no, restrict
+check_rfwd done (expecting N): AllowTcpForwarding=no, restrict
+check_lfwd done (expecting N): AllowTcpForwarding=no, restrict,port-forwarding
+check_rfwd done (expecting N): AllowTcpForwarding=no, restrict,port-forwarding
+check_lfwd done (expecting Y): AllowTcpForwarding=yes, !PermitListen
+check_rfwd done (expecting N): AllowTcpForwarding=yes, !PermitListen
+check_lfwd done (expecting Y): AllowTcpForwarding=yes, PermitListen
+check_rfwd done (expecting Y): AllowTcpForwarding=yes, PermitListen
+check_lfwd done (expecting Y): AllowTcpForwarding=local, !PermitListen
+check_rfwd done (expecting N): AllowTcpForwarding=local, !PermitListen
+check_lfwd done (expecting Y): AllowTcpForwarding=local, PermitListen
+check_rfwd done (expecting N): AllowTcpForwarding=local, PermitListen
+check_lfwd done (expecting N): AllowTcpForwarding=remote, !PermitListen
+check_rfwd done (expecting N): AllowTcpForwarding=remote, !PermitListen
+check_lfwd done (expecting N): AllowTcpForwarding=remote, PermitListen
+check_rfwd done (expecting Y): AllowTcpForwarding=remote, PermitListen
+check_lfwd done (expecting N): AllowTcpForwarding=no, !PermitListen
+check_rfwd done (expecting N): AllowTcpForwarding=no, !PermitListen
+check_lfwd done (expecting N): AllowTcpForwarding=no, PermitListen
+check_rfwd done (expecting N): AllowTcpForwarding=no, PermitListen
+ok sshd control of local and remote forwarding
+skip test integrity.sh
+run test krl.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+key revocation lists: generating test keys
+key revocation lists: generating KRLs
+key revocation lists: checking revocations for revoked keys
+key revocation lists: checking revocations for unrevoked keys
+key revocation lists: checking revocations for revoked certs
+key revocation lists: checking revocations for unrevoked certs
+key revocation lists: testing KRL update
+key revocation lists: checking revocations for revoked keys
+key revocation lists: checking revocations for unrevoked keys
+key revocation lists: checking revocations for revoked certs
+key revocation lists: checking revocations for unrevoked certs
+ok key revocation lists
+run test multipubkey.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok multiple pubkey
+run test limit-keytype.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+allow rsa,ed25519
+allow ed25519
+allow cert only
+match w/ no match
+match w/ matching
+ok restrict pubkey type
+skip test hostkey-agent.sh
+skip test hostkey-rotate.sh
+skip test principals-command.sh
+skip test cert-file.sh
+run test cfginclude.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+ok config include
+run test servcfginclude.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok server config include
+run test allow-deny-users.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok AllowUsers/DenyUsers
+skip test authinfo.sh
+skip test sshsig.sh
+run test knownhosts.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok known hosts
+skip test knownhosts-command.sh
+run test agent-restrict.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+generate keys
+prepare client config
+prepare known_hosts
+prepare server configs
+authentication w/o agent
+start agent
+authentication with agent (no restrict)
+unrestricted keylist
+authentication with agent (basic restrict)
+authentication with agent incorrect key (basic restrict)
+keylist (basic restrict)
+username
+username wildcard
+username incorrect
+agent restriction honours certificate principal
+multihop without agent
+multihop agent unrestricted
+multihop restricted
+multihop username
+multihop wildcard username
+multihop wrong username
+debug1: mm_log_handler: write: Broken pipe
+multihop cycle no agent
+multihop cycle agent unrestricted
+multihop cycle restricted deny
+debug1: mm_log_handler: write: Broken pipe
+multihop cycle restricted allow
+ok agent restrictions
+run test hostbased.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: TEST_SSH_HOSTBASED_AUTH not set.
+run test password.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: Password auth requires SUDO and password file.
+run test kbdint.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: kbdint auth test requires SUDO and kbdintpw file.
+run test channel-timeout.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+no timeout
+command timeout
+command long timeout
+command wildcard timeout
+command irrelevant timeout
+multiplexed command timeout
+irrelevant multiplexed command timeout
+global command timeout
+sftp no timeout
+sftp timeout
+Connection closed
+sftp irrelevant timeout
+ok channel timeout
+run test connection-timeout.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+no timeout
+timeout
+session inhibits timeout
+timeout after session
+timeout with listeners
+ok unused connection timeout
+run test match-subsystem.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok sshd_config match subsystem
+run test agent-pkcs11-restrict.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: No PKCS#11 library found
+run test agent-pkcs11-cert.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: No PKCS#11 library found
+run test penalty.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test connect
+penalty for authentication failure
+penalty for no authentication
+ok penalties
+run test penalty-expire.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+test connect
+penalty expiry
+ok penalties
+run test connect-bigconf.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+ok simple connect
+run test ssh-pkcs11.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: No PKCS#11 library found
+run test ssh-tty.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: $PATH or $HOME has whitespace, not supported in this test
+run test proxyjump.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh/regress /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+basic parsing
+precedence
+command-line -J invalid characters
+functional test
+functional ProxyJump
+ok proxyjump
+make[1]: Leaving directory '/home/student/openssh/regress'
+all t-exec passed
+cd ./regress || exit $?; \
+AWK='mawk' \
+EGREP='/usr/bin/grep -E' \
+OPENSSL_BIN='/usr/bin/openssl' \
+make \
+	.CURDIR="/home/student/openssh/regress" \
+	.OBJDIR="/home/student/openssh/regress" \
+	BUILDDIR="/home/student/openssh" \
+	OBJ="/home/student/openssh/regress" \
+	PATH="/home/student/openssh:${PATH}" \
+	TEST_ENV=MALLOC_OPTIONS="" \
+	TEST_MALLOC_OPTIONS="" \
+	TEST_SSH_SCP="/home/student/openssh/scp" \
+	TEST_SSH_SSH="/home/student/openssh/ssh" \
+	TEST_SSH_SSHD=""/home/student/openssh/sshd"" \
+	TEST_SSH_SSHD_SESSION="/home/student/openssh/sshd-session" \
+	TEST_SSH_SSHD_AUTH="/home/student/openssh/sshd-auth" \
+	TEST_SSH_SSHAGENT="/home/student/openssh/ssh-agent" \
+	TEST_SSH_SSHADD="/home/student/openssh/ssh-add" \
+	TEST_SSH_SSHKEYGEN="/home/student/openssh/ssh-keygen" \
+	TEST_SSH_SSHPKCS11HELPER="/home/student/openssh/ssh-pkcs11-helper" \
+	TEST_SSH_SSHKEYSCAN="/home/student/openssh/ssh-keyscan" \
+	TEST_SSH_SFTP="/home/student/openssh/sftp" \
+	TEST_SSH_PKCS11_HELPER="/home/student/openssh/ssh-pkcs11-helper" \
+	TEST_SSH_SK_HELPER="/home/student/openssh/ssh-sk-helper" \
+	TEST_SSH_SFTPSERVER="/home/student/openssh/sftp-server" \
+	TEST_SSH_MODULI_FILE="/home/student/openssh/moduli" \
+	TEST_SSH_PLINK="" \
+	TEST_SSH_PUTTYGEN="" \
+	TEST_SSH_CONCH="" \
+	TEST_SSH_DROPBEAR="" \
+	TEST_SSH_DROPBEARKEY="" \
+	TEST_SSH_DROPBEARCONVERT="" \
+	TEST_SSH_DBCLIENT="" \
+	TEST_SSH_TMUX="/usr/bin/tmux" \
+	TEST_SSH_IPV6="yes" \
+	TEST_SSH_UTF8="no" \
+	TEST_SHELL="sh" \
+	EXEEXT="" \
+	interop-tests && echo all interop-tests passed
+make[1]: Entering directory '/home/student/openssh/regress'
+run test putty-transfer.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: putty interop tests not enabled
+run test putty-ciphers.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: putty interop tests not enabled
+run test putty-kex.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: putty interop tests not enabled
+run test conch-ciphers.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: conch interop tests not enabled
+run test dropbear-ciphers.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: dropbear interop tests not enabled
+run test dropbear-kex.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: dropbear interop tests not enabled
+run test dropbear-server.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: need SUDO to create dir in /var/run, test won't work without it
+make[1]: Leaving directory '/home/student/openssh/regress'
+all interop-tests passed
+cd ./regress || exit $?; \
+AWK='mawk' \
+EGREP='/usr/bin/grep -E' \
+OPENSSL_BIN='/usr/bin/openssl' \
+make \
+	.CURDIR="/home/student/openssh/regress" \
+	.OBJDIR="/home/student/openssh/regress" \
+	BUILDDIR="/home/student/openssh" \
+	OBJ="/home/student/openssh/regress" \
+	PATH="/home/student/openssh:${PATH}" \
+	TEST_ENV=MALLOC_OPTIONS="" \
+	TEST_MALLOC_OPTIONS="" \
+	TEST_SSH_SCP="/home/student/openssh/scp" \
+	TEST_SSH_SSH="/home/student/openssh/ssh" \
+	TEST_SSH_SSHD=""/home/student/openssh/sshd"" \
+	TEST_SSH_SSHD_SESSION="/home/student/openssh/sshd-session" \
+	TEST_SSH_SSHD_AUTH="/home/student/openssh/sshd-auth" \
+	TEST_SSH_SSHAGENT="/home/student/openssh/ssh-agent" \
+	TEST_SSH_SSHADD="/home/student/openssh/ssh-add" \
+	TEST_SSH_SSHKEYGEN="/home/student/openssh/ssh-keygen" \
+	TEST_SSH_SSHPKCS11HELPER="/home/student/openssh/ssh-pkcs11-helper" \
+	TEST_SSH_SSHKEYSCAN="/home/student/openssh/ssh-keyscan" \
+	TEST_SSH_SFTP="/home/student/openssh/sftp" \
+	TEST_SSH_PKCS11_HELPER="/home/student/openssh/ssh-pkcs11-helper" \
+	TEST_SSH_SK_HELPER="/home/student/openssh/ssh-sk-helper" \
+	TEST_SSH_SFTPSERVER="/home/student/openssh/sftp-server" \
+	TEST_SSH_MODULI_FILE="/home/student/openssh/moduli" \
+	TEST_SSH_PLINK="" \
+	TEST_SSH_PUTTYGEN="" \
+	TEST_SSH_CONCH="" \
+	TEST_SSH_DROPBEAR="" \
+	TEST_SSH_DROPBEARKEY="" \
+	TEST_SSH_DROPBEARCONVERT="" \
+	TEST_SSH_DBCLIENT="" \
+	TEST_SSH_TMUX="/usr/bin/tmux" \
+	TEST_SSH_IPV6="yes" \
+	TEST_SSH_UTF8="no" \
+	TEST_SHELL="sh" \
+	EXEEXT="" \
+	extra-tests && echo all extra-tests passed
+make[1]: Entering directory '/home/student/openssh/regress'
+run test agent-pkcs11.sh ...
+
+WARNING: Unsafe (group or world writable) directory permissions found:
+ /home/student/openssh
+
+These could be abused to locally escalate privileges.  If you are
+sure that this is not a risk (eg there are no other users), you can
+bypass this check by setting TEST_SSH_UNSAFE_PERMISSIONS=1
+
+SKIPPED: No PKCS#11 library found
+make[1]: Leaving directory '/home/student/openssh/regress'
+all extra-tests passed
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/authopt/tests.c -o regress/unittests/authopt/tests.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/test_helper/test_helper.c -o regress/unittests/test_helper/test_helper.o
+regress/unittests/test_helper/test_helper.c: In function ‘siginfo’:
+regress/unittests/test_helper/test_helper.c:265:47: warning: ‘%s’ directive output may be truncated writing up to 511 bytes into a region of size between 234 and 243 [-Wformat-truncation=]
+  265 |         snprintf(s, len, "In test %u: \"%s\"%s%s\n", test_number,
+      |                                               ^~
+  266 |             active_test_name == NULL ? "<none>" : active_test_name,
+  267 |             *subtest_info != '\0' ? " - " : "", subtest_info);
+      |                                                 ~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /usr/include/resolv.h:58,
+                 from ./openbsd-compat/getrrsetbyname.h:59,
+                 from ./openbsd-compat/openbsd-compat.h:44,
+                 from ./includes.h:179,
+                 from regress/unittests/test_helper/test_helper.c:20:
+In function ‘snprintf’,
+    inlined from ‘test_info’ at regress/unittests/test_helper/test_helper.c:265:2,
+    inlined from ‘siginfo’ at regress/unittests/test_helper/test_helper.c:275:2:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 15 or more bytes (assuming 535) into a destination of size 256
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/test_helper/fuzz.c -o regress/unittests/test_helper/fuzz.o
+ar rv regress/unittests/test_helper/libtest_helper.a regress/unittests/test_helper/test_helper.o regress/unittests/test_helper/fuzz.o
+ar: creating regress/unittests/test_helper/libtest_helper.a
+a - regress/unittests/test_helper/test_helper.o
+a - regress/unittests/test_helper/fuzz.o
+ranlib regress/unittests/test_helper/libtest_helper.a
+cc -o regress/unittests/authopt/test_authopt -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/authopt/tests.o auth-options.o ssh-pkcs11-client.o ssh-sk-client.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/bitmap/tests.c -o regress/unittests/bitmap/tests.o
+cc -o regress/unittests/bitmap/test_bitmap -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/bitmap/tests.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/conversion/tests.c -o regress/unittests/conversion/tests.o
+cc -o regress/unittests/conversion/test_conversion -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/conversion/tests.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/hostkeys/tests.c -o regress/unittests/hostkeys/tests.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/hostkeys/test_iterate.c -o regress/unittests/hostkeys/test_iterate.o
+cc -o regress/unittests/hostkeys/test_hostkeys -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/hostkeys/tests.o regress/unittests/hostkeys/test_iterate.o ssh-pkcs11-client.o ssh-sk-client.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/kex/tests.c -o regress/unittests/kex/tests.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/kex/test_kex.c -o regress/unittests/kex/test_kex.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/kex/test_proposal.c -o regress/unittests/kex/test_proposal.o
+cc -o regress/unittests/kex/test_kex -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/kex/tests.o regress/unittests/kex/test_kex.o regress/unittests/kex/test_proposal.o ssh-pkcs11-client.o ssh-sk-client.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/match/tests.c -o regress/unittests/match/tests.o
+cc -o regress/unittests/match/test_match -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/match/tests.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/crypto/test_ed25519.c -o regress/unittests/crypto/test_ed25519.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/crypto/test_mldsa.c -o regress/unittests/crypto/test_mldsa.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/crypto/test_mldsa_eddsa.c -o regress/unittests/crypto/test_mldsa_eddsa.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/crypto/test_mlkem.c -o regress/unittests/crypto/test_mlkem.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/crypto/tests.c -o regress/unittests/crypto/tests.o
+cc -o regress/unittests/crypto/test_crypto -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/crypto/test_ed25519.o regress/unittests/crypto/test_mldsa.o regress/unittests/crypto/test_mldsa_eddsa.o regress/unittests/crypto/test_mlkem.o regress/unittests/crypto/tests.o ssh-pkcs11-client.o ssh-sk-client.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/tests.c -o regress/unittests/misc/tests.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_parse.c -o regress/unittests/misc/test_parse.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_expand.c -o regress/unittests/misc/test_expand.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_convtime.c -o regress/unittests/misc/test_convtime.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_argv.c -o regress/unittests/misc/test_argv.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_strdelim.c -o regress/unittests/misc/test_strdelim.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_hpdelim.c -o regress/unittests/misc/test_hpdelim.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_ptimeout.c -o regress/unittests/misc/test_ptimeout.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_xextendf.c -o regress/unittests/misc/test_xextendf.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/misc/test_misc.c -o regress/unittests/misc/test_misc.o
+cc -o regress/unittests/misc/test_misc -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/misc/tests.o regress/unittests/misc/test_parse.o regress/unittests/misc/test_expand.o regress/unittests/misc/test_convtime.o regress/unittests/misc/test_argv.o regress/unittests/misc/test_strdelim.o regress/unittests/misc/test_hpdelim.o regress/unittests/misc/test_ptimeout.o regress/unittests/misc/test_xextendf.o regress/unittests/misc/test_misc.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/servconf/tests.c -o regress/unittests/servconf/tests.o
+cc -o regress/unittests/servconf/test_servconf -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/servconf/tests.o servconf.o groupaccess.o ssh-pkcs11-client.o ssh-sk-client.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshbuf/tests.c -o regress/unittests/sshbuf/tests.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshbuf/test_sshbuf.c -o regress/unittests/sshbuf/test_sshbuf.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshbuf/test_sshbuf_getput_basic.c -o regress/unittests/sshbuf/test_sshbuf_getput_basic.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshbuf/test_sshbuf_getput_crypto.c -o regress/unittests/sshbuf/test_sshbuf_getput_crypto.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshbuf/test_sshbuf_misc.c -o regress/unittests/sshbuf/test_sshbuf_misc.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshbuf/test_sshbuf_fuzz.c -o regress/unittests/sshbuf/test_sshbuf_fuzz.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshbuf/test_sshbuf_getput_fuzz.c -o regress/unittests/sshbuf/test_sshbuf_getput_fuzz.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshbuf/test_sshbuf_fixed.c -o regress/unittests/sshbuf/test_sshbuf_fixed.o
+cc -o regress/unittests/sshbuf/test_sshbuf -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/sshbuf/tests.o regress/unittests/sshbuf/test_sshbuf.o regress/unittests/sshbuf/test_sshbuf_getput_basic.o regress/unittests/sshbuf/test_sshbuf_getput_crypto.o regress/unittests/sshbuf/test_sshbuf_misc.o regress/unittests/sshbuf/test_sshbuf_fuzz.o regress/unittests/sshbuf/test_sshbuf_getput_fuzz.o regress/unittests/sshbuf/test_sshbuf_fixed.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshkey/test_fuzz.c -o regress/unittests/sshkey/test_fuzz.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshkey/tests.c -o regress/unittests/sshkey/tests.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshkey/common.c -o regress/unittests/sshkey/common.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshkey/test_file.c -o regress/unittests/sshkey/test_file.o
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshkey/test_sshkey.c -o regress/unittests/sshkey/test_sshkey.o
+cc -o regress/unittests/sshkey/test_sshkey -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/sshkey/test_fuzz.o regress/unittests/sshkey/tests.o regress/unittests/sshkey/common.o regress/unittests/sshkey/test_file.o regress/unittests/sshkey/test_sshkey.o ssh-pkcs11-client.o ssh-sk-client.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/sshsig/tests.c -o regress/unittests/sshsig/tests.o
+cc -o regress/unittests/sshsig/test_sshsig -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  sshsig.o regress/unittests/sshsig/tests.o ssh-pkcs11-client.o ssh-sk-client.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cc -g -O2 -pipe -Wno-error=format-truncation -Wall -Wextra -Wpointer-arith -Wuninitialized -Wsign-compare -Wformat-security -Wsizeof-pointer-memaccess -Wno-pointer-sign -Wno-unused-parameter -Wno-unused-result -Wimplicit-fallthrough -Wmisleading-indentation -fno-strict-aliasing -D_FORTIFY_SOURCE=2 -ftrapv -fzero-call-used-regs=used -ftrivial-auto-var-init=zero -fno-builtin-memset -fstack-protector-strong -Wno-implicit-function-declaration -I/home/student/openssh/oqs-test/tmp/include -fPIE   -I. -I. -I"/home/student/openssh/openbsd-compat/include" -I/home/student/openssh/oqs/include -I/usr/include  -D_XOPEN_SOURCE=600 -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_GNU_SOURCE -DOPENSSL_API_COMPAT=0x10100000L -DSSHDIR=\"/home/student/openssh/oqs-test/tmp\" -D_PATH_SSH_PROGRAM=\"/home/student/openssh/oqs-test/tmp/bin/ssh\" -D_PATH_SSH_ASKPASS_DEFAULT=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-askpass\" -D_PATH_SFTP_SERVER=\"/home/student/openssh/oqs-test/tmp/libexec/sftp-server\" -D_PATH_SSH_KEY_SIGN=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-keysign\" -D_PATH_SSHD_SESSION=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-session\" -D_PATH_SSHD_AUTH=\"/home/student/openssh/oqs-test/tmp/libexec/sshd-auth\" -D_PATH_SSH_PKCS11_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-pkcs11-helper\" -D_PATH_SSH_SK_HELPER=\"/home/student/openssh/oqs-test/tmp/libexec/ssh-sk-helper\" -D_PATH_SSH_PIDDIR=\"/var/run\" -D_PATH_PRIVSEP_CHROOT_DIR=\"/var/empty\" -DHAVE_CONFIG_H -c regress/unittests/utf8/tests.c -o regress/unittests/utf8/tests.o
+cc -o regress/unittests/utf8/test_utf8 -L. -Lopenbsd-compat/ -L/home/student/openssh/oqs/lib -L/usr/lib  -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -fstack-protector-strong -Wl,-rpath -Wl,/home/student/openssh/oqs-test/tmp/lib -pie  regress/unittests/utf8/tests.o \
+    regress/unittests/test_helper/libtest_helper.a \
+    -lssh -lopenbsd-compat -lssh -lopenbsd-compat -loqs -lcrypto  -lm -lcrypto  -lz 
+cd ./regress || exit $?; \
+make \
+	.CURDIR="/home/student/openssh/regress" \
+	.OBJDIR="/home/student/openssh/regress" \
+	OBJ="/home/student/openssh/regress" \
+	unit && echo unit tests passed
+make[1]: Entering directory '/home/student/openssh/regress'
+set -e ; if test -z "" ; then \
+	V="" ; \
+	test "x" = "x" || \
+	    V=/home/student/openssh/regress/valgrind-unit.sh ; \
+	ARGS=""; \
+	test "xunit" = "xunit-bench" && ARGS="-b"; \
+	test "x" = "x" || ARGS="$ARGS -f"; \
+	test "x" = "x" || ARGS="$ARGS -F"; \
+	test "x" = "x" || ARGS="$ARGS -v"; \
+	test "x" = "x" || ARGS="$ARGS -B"; \
+	test "x" = "x" || ARGS="$ARGS -O "; \
+	 $V /home/student/openssh/regress/unittests/sshbuf/test_sshbuf ${ARGS}; \
+	 $V /home/student/openssh/regress/unittests/sshkey/test_sshkey \
+		-d /home/student/openssh/regress/unittests/sshkey/testdata ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/sshsig/test_sshsig \
+		-d /home/student/openssh/regress/unittests/sshsig/testdata ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/authopt/test_authopt \
+		-d /home/student/openssh/regress/unittests/authopt/testdata ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/bitmap/test_bitmap ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/conversion/test_conversion ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/kex/test_kex ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/hostkeys/test_hostkeys \
+		-d /home/student/openssh/regress/unittests/hostkeys/testdata ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/match/test_match ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/misc/test_misc ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/servconf/test_servconf ${ARGS}; \
+	$V /home/student/openssh/regress/unittests/crypto/test_crypto \
+		-d /home/student/openssh/regress/unittests/crypto/testdata ${ARGS}; \
+	if test "x" = "xyes"  ; then \
+		$V /home/student/openssh/regress/unittests/utf8/test_utf8 ${ARGS}; \
+	fi \
+fi
+test_sshbuf: .............................................................................................................................. 127 tests ok
+test_sshkey: ..................................................................................................... 101 tests ok
+test_sshsig: ........ 8 tests ok
+test_authopt: .................................................................................................................................................. 146 tests ok
+test_bitmap: .. 2 tests ok
+test_conversion: . 1 tests ok
+test_kex: ............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................... 1520 tests ok
+test_hostkeys: .................. 18 tests ok
+test_match: ....... 7 tests ok
+test_misc: ............................................................................................................ 108 tests ok
+test_servconf: ...... 6 tests ok
+test_crypto: .................. 18 tests ok
+make[1]: Leaving directory '/home/student/openssh/regress'
+unit tests passed
+echo all tests passed
+all tests passed
+EXIT=0

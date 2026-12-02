@@ -1,0 +1,119 @@
+session	frame	src_port	tcp_payload_bytes	ssh_message
+classic_curve25519	4	40514	31	Client: Protocol (SSH-2.0-OpenSSH_10.4-2026-08_)
+classic_curve25519	6	2223	31	Server: Protocol (SSH-2.0-OpenSSH_10.4-2026-08_)
+classic_curve25519	8	40514	824	Client: Key Exchange Init
+classic_curve25519	9	2223	824	Server: Key Exchange Init
+classic_curve25519	10	40514	48	Client: Elliptic Curve Diffie-Hellman Key Exchange Init
+classic_curve25519	11	2223	364	Server: Elliptic Curve Diffie-Hellman Key Exchange Reply, New Keys
+classic_curve25519	12	40514	84	Client: New Keys
+classic_curve25519	14	40514	44	Client: 
+classic_curve25519	16	2223	44	Server: 
+classic_curve25519	17	40514	68	Client: 
+classic_curve25519	18	2223	136	Server: 
+classic_curve25519	19	40514	140	Client: 
+classic_curve25519	20	2223	100	Server: 
+classic_curve25519	21	40514	308	Client: 
+classic_curve25519	22	2223	28	Server: 
+classic_curve25519	23	40514	112	Client: 
+classic_curve25519	24	2223	272	Server: 
+classic_curve25519	25	2223	156	Server: 
+classic_curve25519	27	2223	44	Server: 
+classic_curve25519	28	40514	108	Client: 
+classic_curve25519	29	2223	72	Server: 
+classic_curve25519	30	2223	52	Server: 
+classic_curve25519	32	2223	44	Server: 
+classic_curve25519	33	2223	44	Server: 
+classic_curve25519	35	2223	116	Server: 
+classic_curve25519	36	2223	36	Server: 
+classic_curve25519	38	2223	140	Server: 
+classic_curve25519	39	40514	36	Client: 
+classic_curve25519	40	40514	60	Client: 
+frodokem-976-aes-sha384	4	43326	31	Client: Protocol (SSH-2.0-OpenSSH_10.4-2026-08_)
+frodokem-976-aes-sha384	6	2222	31	Server: Protocol (SSH-2.0-OpenSSH_10.4-2026-08_)
+frodokem-976-aes-sha384	8	2222	880	Server: Key Exchange Init
+frodokem-976-aes-sha384	10	43326	832	Client: Key Exchange Init
+frodokem-976-aes-sha384	12	43326	15648	Client: Diffie-Hellman Key Exchange Init
+frodokem-976-aes-sha384	14	2222	21292	Server: Diffie-Hellman Key Exchange Reply, New Keys
+frodokem-976-aes-sha384	16	43326	84	Client: New Keys
+frodokem-976-aes-sha384	18	43326	44	Client: 
+frodokem-976-aes-sha384	20	2222	44	Server: 
+frodokem-976-aes-sha384	21	43326	68	Client: 
+frodokem-976-aes-sha384	22	2222	112	Server: 
+frodokem-976-aes-sha384	23	43326	2068	Client: 
+frodokem-976-aes-sha384	24	2222	2020	Server: 
+frodokem-976-aes-sha384	25	43326	7396	Client: 
+frodokem-976-aes-sha384	26	2222	28	Server: 
+frodokem-976-aes-sha384	27	43326	112	Client: 
+frodokem-976-aes-sha384	28	2222	2184	Server: 
+frodokem-976-aes-sha384	29	2222	148	Server: 
+frodokem-976-aes-sha384	30	2222	44	Server: 
+frodokem-976-aes-sha384	32	43326	100	Client: 
+frodokem-976-aes-sha384	33	2222	72	Server: 
+frodokem-976-aes-sha384	34	43326	36	Client: 
+frodokem-976-aes-sha384	35	2222	52	Server: 
+frodokem-976-aes-sha384	36	2222	44	Server: 
+frodokem-976-aes-sha384	38	2222	44	Server: 
+frodokem-976-aes-sha384	39	2222	116	Server: 
+frodokem-976-aes-sha384	41	2222	52	Server: 
+frodokem-976-aes-sha384	42	2222	72	Server: 
+frodokem-976-aes-sha384	44	43326	36	Client: 
+frodokem-976-aes-sha384	45	43326	60	Client: 
+mlkem1024nistp384-sha384	4	43316	31	Client: Protocol (SSH-2.0-OpenSSH_10.4-2026-08_)
+mlkem1024nistp384-sha384	6	2222	31	Server: Protocol (SSH-2.0-OpenSSH_10.4-2026-08_)
+mlkem1024nistp384-sha384	8	2222	880	Server: Key Exchange Init
+mlkem1024nistp384-sha384	10	43316	832	Client: Key Exchange Init
+mlkem1024nistp384-sha384	12	43316	1680	Client: Diffie-Hellman Key Exchange Init
+mlkem1024nistp384-sha384	14	2222	7164	Server: Diffie-Hellman Key Exchange Reply, New Keys
+mlkem1024nistp384-sha384	15	43316	84	Client: New Keys
+mlkem1024nistp384-sha384	17	43316	44	Client: 
+mlkem1024nistp384-sha384	19	2222	44	Server: 
+mlkem1024nistp384-sha384	20	43316	68	Client: 
+mlkem1024nistp384-sha384	21	2222	112	Server: 
+mlkem1024nistp384-sha384	22	43316	2068	Client: 
+mlkem1024nistp384-sha384	23	2222	2020	Server: 
+mlkem1024nistp384-sha384	24	43316	7396	Client: 
+mlkem1024nistp384-sha384	25	2222	28	Server: 
+mlkem1024nistp384-sha384	26	43316	112	Client: 
+mlkem1024nistp384-sha384	27	2222	2184	Server: 
+mlkem1024nistp384-sha384	28	2222	148	Server: 
+mlkem1024nistp384-sha384	29	2222	44	Server: 
+mlkem1024nistp384-sha384	31	43316	100	Client: 
+mlkem1024nistp384-sha384	32	2222	72	Server: 
+mlkem1024nistp384-sha384	33	43316	36	Client: 
+mlkem1024nistp384-sha384	34	2222	52	Server: 
+mlkem1024nistp384-sha384	35	2222	44	Server: 
+mlkem1024nistp384-sha384	37	2222	44	Server: 
+mlkem1024nistp384-sha384	38	2222	116	Server: 
+mlkem1024nistp384-sha384	40	2222	124	Server: 
+mlkem1024nistp384-sha384	41	43316	36	Client: 
+mlkem1024nistp384-sha384	42	43316	60	Client: 
+mlkem768nistp256-sha256	4	43310	31	Client: Protocol (SSH-2.0-OpenSSH_10.4-2026-08_)
+mlkem768nistp256-sha256	6	2222	31	Server: Protocol (SSH-2.0-OpenSSH_10.4-2026-08_)
+mlkem768nistp256-sha256	8	2222	880	Server: Key Exchange Init
+mlkem768nistp256-sha256	10	43310	832	Client: Key Exchange Init
+mlkem768nistp256-sha256	12	43310	1264	Client: Diffie-Hellman Key Exchange Init
+mlkem768nistp256-sha256	14	2222	6652	Server: Diffie-Hellman Key Exchange Reply, New Keys
+mlkem768nistp256-sha256	15	43310	84	Client: New Keys
+mlkem768nistp256-sha256	17	43310	44	Client: 
+mlkem768nistp256-sha256	19	2222	44	Server: 
+mlkem768nistp256-sha256	20	43310	68	Client: 
+mlkem768nistp256-sha256	21	2222	112	Server: 
+mlkem768nistp256-sha256	22	43310	2068	Client: 
+mlkem768nistp256-sha256	23	2222	2020	Server: 
+mlkem768nistp256-sha256	24	43310	7396	Client: 
+mlkem768nistp256-sha256	25	2222	28	Server: 
+mlkem768nistp256-sha256	26	43310	112	Client: 
+mlkem768nistp256-sha256	27	2222	2184	Server: 
+mlkem768nistp256-sha256	28	2222	148	Server: 
+mlkem768nistp256-sha256	30	2222	44	Server: 
+mlkem768nistp256-sha256	31	43310	100	Client: 
+mlkem768nistp256-sha256	32	2222	72	Server: 
+mlkem768nistp256-sha256	33	43310	36	Client: 
+mlkem768nistp256-sha256	34	2222	52	Server: 
+mlkem768nistp256-sha256	35	2222	44	Server: 
+mlkem768nistp256-sha256	37	2222	44	Server: 
+mlkem768nistp256-sha256	38	2222	116	Server: 
+mlkem768nistp256-sha256	40	2222	52	Server: 
+mlkem768nistp256-sha256	41	2222	72	Server: 
+mlkem768nistp256-sha256	43	43310	36	Client: 
+mlkem768nistp256-sha256	44	43310	60	Client: 

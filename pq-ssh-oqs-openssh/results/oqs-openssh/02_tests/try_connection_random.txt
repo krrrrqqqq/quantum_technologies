@@ -1,0 +1,10 @@
+Success! Key Exchange Algorithm: ecdh-nistp521-kyber-1024r3-sha512-d00@openquantumsafe.org. Signature Algorithm: ssh-ecdsa-nistp256-mldsa-44.
+Success! Key Exchange Algorithm: kyber-768-sha384. Signature Algorithm: ssh-mldsa-44.
+Success! Key Exchange Algorithm: kyber-1024-sha512. Signature Algorithm: ssh-rsa3072-falcon512.
+Success! Key Exchange Algorithm: frodokem-1344-shake-sha512. Signature Algorithm: ssh-rsa3072-mldsa-44.
+Success! Key Exchange Algorithm: sntrup761x25519-sha512. Signature Algorithm: ssh-ecdsa-nistp256-falcon512.
+Success! Key Exchange Algorithm: x25519-ml-kem-512-sha256@openquantumsafe.org. Signature Algorithm: ssh-rsa3072-falcon512.
+Success! Key Exchange Algorithm: sntrup761x25519-sha512@openssh.com. Signature Algorithm: ssh-mayo2.
+Success! Key Exchange Algorithm: mlkem768x25519-sha256. Signature Algorithm: ssh-slhdsapuresha2256f.
+Success! Key Exchange Algorithm: ecdh-nistp256-ml-kem-512-sha256@openquantumsafe.org. Signature Algorithm: ssh-slhdsapuresha2256f.
+Success! Key Exchange Algorithm: ecdh-nistp521-kyber-1024r3-sha512-d00@openquantumsafe.org. Signature Algorithm: ssh-ecdsa-nistp384-mldsa-65.

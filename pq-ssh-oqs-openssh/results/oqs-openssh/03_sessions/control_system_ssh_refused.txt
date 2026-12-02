@@ -1,0 +1,1 @@
+Unable to negotiate with 127.0.0.1 port 2222: no matching key exchange method found. Their offer: mlkem768nistp256-sha256,mlkem1024nistp384-sha384,frodokem-976-aes-sha384,ext-info-s,kex-strict-s-v00@o

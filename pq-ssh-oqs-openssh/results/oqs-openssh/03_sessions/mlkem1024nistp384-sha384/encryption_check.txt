@@ -1,0 +1,3 @@
+packets=46
+kex_name_in_capture=2    (>0: алгоритмы согласуются открыто)
+secret_in_capture=0   (0: данные сессии зашифрованы)

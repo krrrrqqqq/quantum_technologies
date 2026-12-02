@@ -1,0 +1,94 @@
+Сессия формирования результирующего ключа (K1 + K2)
+Дата: 2026-12-02 19:07:19 +05, хост: vm, пользователь: root
+Python: Python 3.13.18
+Метод: HKDF-SHA512 (RFC 5869), salt = K1, ikm = K2
+
+=== 1. Лист входных данных: рандом 128 делим на 2 -> K1 и K2 по 64 ===
+Используется существующий лист входных данных /home/claude/k1k2/demo/inputs.txt
+
+=== 2. Результирующий ключ из K1 и K2, длины 32 / 64 / 128 ===
+[19:07:19] $ python3 /home/claude/k1k2/demo/k1k2.py make --input /home/claude/k1k2/demo/exports/k1k2_session/inputs.txt --len 32 
+K1 (идентификация): 6aea04bc27dc4aa51e2083965d1ba01586fbd413bfe5c5bb873855839397fc15  | длина 64 симв.
+K2 (валидация):     5a44819e68e92e8895a78ef766f651ba48e659bf0b45f8b13b302b3649fc4283  | длина 64 симв. | источник: лист входных данных /home/claude/k1k2/demo/exports/k1k2_session/inputs.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 32 hex-символов = 16 байт
+Результирующий ключ (32): af814606473bbcfe489beaf5f84cb6a5
+[код возврата: 0]
+
+[19:07:19] $ python3 /home/claude/k1k2/demo/k1k2.py make --input /home/claude/k1k2/demo/exports/k1k2_session/inputs.txt --len 64 
+K1 (идентификация): 6aea04bc27dc4aa51e2083965d1ba01586fbd413bfe5c5bb873855839397fc15  | длина 64 симв.
+K2 (валидация):     5a44819e68e92e8895a78ef766f651ba48e659bf0b45f8b13b302b3649fc4283  | длина 64 симв. | источник: лист входных данных /home/claude/k1k2/demo/exports/k1k2_session/inputs.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 64 hex-символов = 32 байт
+Результирующий ключ (64): 146c4bd31ce433707cc0fd734d62585744bfe2438df9b9ef6d5fe8f63332ef32
+[код возврата: 0]
+
+[19:07:19] $ python3 /home/claude/k1k2/demo/k1k2.py make --input /home/claude/k1k2/demo/exports/k1k2_session/inputs.txt --len 128 
+K1 (идентификация): 6aea04bc27dc4aa51e2083965d1ba01586fbd413bfe5c5bb873855839397fc15  | длина 64 симв.
+K2 (валидация):     5a44819e68e92e8895a78ef766f651ba48e659bf0b45f8b13b302b3649fc4283  | длина 64 симв. | источник: лист входных данных /home/claude/k1k2/demo/exports/k1k2_session/inputs.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 128 hex-символов = 64 байт
+Результирующий ключ (128): c60de2205f38dba7bd00ebd3ed519936f0a0ede8fc79229b3484f50b7a24acf948344ce9f29828e6fc6a8fe2a4b97c7230b24f5aa211fba8b7f3a15f07a5c665
+[код возврата: 0]
+
+=== 3. Подтверждение ключа (verify) ===
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py verify --input /home/claude/k1k2/demo/exports/k1k2_session/inputs.txt --key 146c4bd31ce433707cc0fd734d62585744bfe2438df9b9ef6d5fe8f63332ef32 
+Ключ ПОДТВЕРЖДЁН: K1 и K2 совпадают
+[код возврата: 0]
+
+Контроль: ключ с одним изменённым символом должен НЕ пройти проверку
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py verify --input /home/claude/k1k2/demo/exports/k1k2_session/inputs.txt --key 146c4bd31ce433707cc0fd734d62585744bfe2438df9b9ef6d5fe8f63332ef30 
+Ключ НЕ совпадает с K1/K2
+[код возврата: 1]
+
+=== 4. Повтор: те же K1 и K2 дают тот же ключ ===
+Совпадает: 146c4bd31ce433707cc0fd734d62585744bfe2438df9b9ef6d5fe8f63332ef32
+
+=== 5. K1 задаём сами (слова через запятую), K2 рандомный ===
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py make --k1 kristina\,\ ctc-262m --k2-random 64 --len 64 --save /home/claude/k1k2/demo/exports/k1k2_session/result_own_k1.txt 
+K1 (идентификация): kristina,ctc-262m  | длина 17 симв.
+K2 (валидация):     72b717ec529bf0b483826b95b8af833b91463e80fc480e612376c212a42e196e  | длина 64 симв. | источник: random 64
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 64 hex-символов = 32 байт
+Результирующий ключ (64): e00cde591f69a9723bdc2f4b7020a0fce499868a303f8f0694dc0bdf46469e54
+K1, K2 и ключ сохранены в /home/claude/k1k2/demo/exports/k1k2_session/result_own_k1.txt
+[код возврата: 0]
+
+Нормализация K1: 'kristina, ctc-262m' и 'kristina,ctc-262m' - один и тот же K1:
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py make --k1 kristina\,ctc-262m --k2 test --len 32 
+K1 (идентификация): kristina,ctc-262m  | длина 17 симв.
+K2 (валидация):     test  | длина 4 симв. | источник: введён вручную
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 32 hex-символов = 16 байт
+Результирующий ключ (32): bce5f2d7b505eb4da39cfe6a59a24737
+[код возврата: 0]
+
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py make --k1 kristina\,\ ctc-262m --k2 test --len 32 
+K1 (идентификация): kristina,ctc-262m  | длина 17 симв.
+K2 (валидация):     test  | длина 4 симв. | источник: введён вручную
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 32 hex-символов = 16 байт
+Результирующий ключ (32): bce5f2d7b505eb4da39cfe6a59a24737
+[код возврата: 0]
+
+=== 6. K2 из таблицы (строчный анализ) + состояние сервера и текущая дата ===
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py make --k1 kristina\,\ ctc-262m --k2-file /home/claude/k1k2/demo/exports/k1k2_session/server_table.csv --k2-state --len 128 --save /home/claude/k1k2/demo/exports/k1k2_session/result_table_k2.txt 
+K1 (идентификация): kristina,ctc-262m  | длина 17 симв.
+K2 (валидация):     server,status,date | vm,up,2026-12-02 | db01,up,2026-12-02 | host=vm |...  | длина 78 симв. | источник: таблица/текст /home/claude/k1k2/demo/exports/k1k2_session/server_table.csv + состояние сервера + дата
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 128 hex-символов = 64 байт
+Результирующий ключ (128): 714b94f785057d6b1e5a668374ff40c72a2e2ff8081acf6cd6b0126c641040129199f7182fcb889cd034a00ad81686a80ce0346135d0fb904c278886aacba829
+K1, K2 и ключ сохранены в /home/claude/k1k2/demo/exports/k1k2_session/result_table_k2.txt
+[код возврата: 0]
+
+=== 7. K1 = открытый ключ сервера ML-DSA-65 (большой K1), выход регулируется длиной ===
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py make --k1-file /home/claude/k1k2/demo/host_key.pub --k2-random 128 --len 64 --save /home/claude/k1k2/demo/exports/k1k2_session/result_mldsa_k1.txt 
+K1 (идентификация): ssh-mldsa-65 AAAADHNzaC1tbGRzYS02NQAAB6DcZNlhlLryV85nK6B+l6dFNqj9ksTk+...  | длина 2656 симв.
+K2 (валидация):     565baa131a48f60e4505b3600b5492fe1c70fdfb56c4de8eb5a72094e6e5caa4e48e7f...  | длина 128 симв. | источник: random 128
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 64 hex-символов = 32 байт
+Результирующий ключ (64): d090d81e102c90a3116ac3ddf0510184e254f71c087b1e837fc03b687878514a
+K1, K2 и ключ сохранены в /home/claude/k1k2/demo/exports/k1k2_session/result_mldsa_k1.txt
+[код возврата: 0]
+
+=== 8. Недопустимые длины отклоняются ===
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py make --k1 x --k2 y --len 48 
+Ошибка: длина ключа должна быть (32, 64, 128), получено 48
+[код возврата: 1]
+
+[19:07:20] $ python3 /home/claude/k1k2/demo/k1k2.py split --random 100 --out /dev/null 
+Ошибка: длина токена должна быть (64, 128), получено 100
+[код возврата: 1]
+

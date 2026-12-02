@@ -1,0 +1,7 @@
+open-quantum-safe/openssh:
+e01f0682424cc0e72966df9540127797a8ed9af5  2026-11-09 09:28:22 -0500  Merge pull request #207 from andrewyounkers/bugfix/sshhole-remediation
+
+open-quantum-safe/liboqs (branch main):
+f47aaf55391d280c4e9491a5f624d0c7ec89618e  2026-11-10 05:34:15 +0530  fix(sha3): align XKCP extraction parameters with dispatch header (#2652)
+
+System: Ubuntu 24.04.5 LTS; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; cmake version 3.28.3; OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)

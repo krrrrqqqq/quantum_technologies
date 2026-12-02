@@ -1,0 +1,6 @@
+# лист входных данных, 2026-12-02 19:07:20
+# K2: таблица/текст /home/claude/k1k2/demo/exports/k1k2_session/server_table.csv + состояние сервера + дата
+K1=kristina,ctc-262m
+K2=server,status,date\nvm,up,2026-12-02\ndb01,up,2026-12-02\nhost=vm\ndate=2026-12-02
+LEN=128
+KEY=714b94f785057d6b1e5a668374ff40c72a2e2ff8081acf6cd6b0126c641040129199f7182fcb889cd034a00ad81686a80ce0346135d0fb904c278886aacba829

@@ -1,0 +1,13 @@
+Local version string SSH-2.0-OpenSSH_10.4-2026-08_
+Remote protocol version 2.0, remote software version OpenSSH_10.4-2026-08_
+kex: algorithm: mlkem768nistp256-sha256
+kex: host key algorithm: ssh-mldsa-65
+kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+Server host key: ssh-mldsa-65 SHA256:Vo6pIs0euIgEHdkbiFnSCPI7q2UqCB5niFCIbmyXPPI
+Host '[127.0.0.1]:2222' is known and matches the MLDSA-65 host key.
+rekey out after 134217728 blocks
+rekey in after 134217728 blocks
+Server accepts key: /home/student/pq-lab/user_key MLDSA-65 SHA256:1juouE1Aems5UD5H+DxZGq3FiRcg3DhYlYPxscau+Zc explicit
+Authenticated to 127.0.0.1 ([127.0.0.1]:2222) using "publickey".
+Transferred: sent 11924, received 12260 bytes, in 0.0 seconds

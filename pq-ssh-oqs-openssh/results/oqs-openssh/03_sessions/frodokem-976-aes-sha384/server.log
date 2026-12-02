@@ -1,0 +1,9 @@
+Connection from 127.0.0.1 port 43326 on 127.0.0.1 port 2222 rdomain ""
+Accepted key MLDSA-65 SHA256:1juouE1Aems5UD5H+DxZGq3FiRcg3DhYlYPxscau+Zc found at /home/student/pq-lab/authorized_keys:1
+Postponed publickey for student from 127.0.0.1 port 43326 ssh2 [preauth]
+Accepted key MLDSA-65 SHA256:1juouE1Aems5UD5H+DxZGq3FiRcg3DhYlYPxscau+Zc found at /home/student/pq-lab/authorized_keys:1
+Accepted publickey for student from 127.0.0.1 port 43326 ssh2: MLDSA-65 SHA256:1juouE1Aems5UD5H+DxZGq3FiRcg3DhYlYPxscau+Zc
+User child is on pid 2366
+Starting session: command for student from 127.0.0.1 port 43326 id 0
+Received disconnect from 127.0.0.1 port 43326:11: disconnected by user
+Disconnected from user student 127.0.0.1 port 43326

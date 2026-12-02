@@ -1,0 +1,11 @@
+Server listening on 127.0.0.1 port 2223.
+Connection from 127.0.0.1 port 40514 on 127.0.0.1 port 2223 rdomain ""
+Accepted key ED25519 SHA256:BNIPEufOBpm3qnCnW5i+E31lRZahr1y4hbOqpeDydVw found at /home/student/pq-lab/authorized_keys_classic:1
+Postponed publickey for student from 127.0.0.1 port 40514 ssh2 [preauth]
+Accepted key ED25519 SHA256:BNIPEufOBpm3qnCnW5i+E31lRZahr1y4hbOqpeDydVw found at /home/student/pq-lab/authorized_keys_classic:1
+Accepted publickey for student from 127.0.0.1 port 40514 ssh2: ED25519 SHA256:BNIPEufOBpm3qnCnW5i+E31lRZahr1y4hbOqpeDydVw
+User child is on pid 3207
+Starting session: command for student from 127.0.0.1 port 40514 id 0
+Received disconnect from 127.0.0.1 port 40514:11: disconnected by user
+Disconnected from user student 127.0.0.1 port 40514
+Received signal 15; terminating.
