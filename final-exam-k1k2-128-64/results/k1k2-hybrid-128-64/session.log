@@ -1,0 +1,76 @@
+Final exam: результирующий ключ 128 ML-DSA-65 + 64 Ed25519
+Дата: 2026-12-17 18:56:32 +05, хост: DESKTOP-DMNADR9, пользователь: kristina
+Python: Python 3.14.4; ssh-keygen: /home/kristina/openssh/ssh-keygen
+Метод: K1 = SHAKE256(метка|ssh-mldsa-65|ключ) 128 симв.; K2 = SHAKE256(метка|ssh-ed25519|ключ) 64 симв.;
+       результат = HKDF-SHA512(salt = K1, ikm = K2), 64 симв.
+
+=== 1. Гибрид: K1 128 из ML-DSA-65 + K2 64 из Ed25519 -> результирующий ключ 64 ===
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py hybrid --generate --keys-dir /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64 --keygen /home/kristina/openssh/ssh-keygen --k1-len 128 --k2-len 64 --len 64 --out /home/kristina/pq-lab/final-128-64/exports/k1k2_128_64_20261217_185632/inputs_128_64.txt --save 
+Создан ключ ssh-mldsa-65: /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/mldsa65
+Создан ключ ed25519: /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/ed25519
+K1 (ML-DSA-65, 128 симв.): 999227394aac945a3340b695f360dc747d4ead60276f81d2f5bdb3a434c2baeb62a71b3754ec1b06756495a4692ca5abc2842440c0b1296ff917fc7189cb67d5
+   источник: ssh-mldsa-65, закрытый ключ 4032 байт (mldsa65)
+K2 (Ed25519, 64 симв.):  22945993980cdd1094568ca65d94926cf1271542aa7d6ed8b725c479a7252b4f
+   источник: ssh-ed25519, закрытый ключ 64 байт (ed25519)
+Метод: K = SHAKE256(метка|алгоритм|ключ); результат HKDF-SHA512(salt=K1, ikm=K2), 64 hex-символов = 32 байт
+Результирующий ключ (64): 5ac51ea4605433014144cf2e383658d37699e939c08009bec8355ab4447c03a2
+K1 и K2 записаны в лист входных данных: /home/kristina/pq-lab/final-128-64/exports/k1k2_128_64_20261217_185632/inputs_128_64.txt
+[код возврата: 0]
+
+=== 2. Подтверждение ключа (verify) ===
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py verify --input /home/kristina/pq-lab/final-128-64/exports/k1k2_128_64_20261217_185632/inputs_128_64.txt --key 5ac51ea4605433014144cf2e383658d37699e939c08009bec8355ab4447c03a2 
+Ключ ПОДТВЕРЖДЁН: K1 и K2 совпадают
+[код возврата: 0]
+
+Контроль: ключ с одним изменённым символом должен НЕ пройти проверку
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py verify --input /home/kristina/pq-lab/final-128-64/exports/k1k2_128_64_20261217_185632/inputs_128_64.txt --key 5ac51ea4605433014144cf2e383658d37699e939c08009bec8355ab4447c03a0 
+Ключ НЕ совпадает с K1/K2
+[код возврата: 1]
+
+=== 3. Повтор с теми же ключами -> тот же результат ===
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py hybrid --mldsa /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/mldsa65 --ed25519 /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/ed25519 --k1-len 128 --k2-len 64 --len 64 --out /dev/null 
+K1 (ML-DSA-65, 128 симв.): 999227394aac945a3340b695f360dc747d4ead60276f81d2f5bdb3a434c2baeb62a71b3754ec1b06756495a4692ca5abc2842440c0b1296ff917fc7189cb67d5
+   источник: ssh-mldsa-65, закрытый ключ 4032 байт (mldsa65)
+K2 (Ed25519, 64 симв.):  22945993980cdd1094568ca65d94926cf1271542aa7d6ed8b725c479a7252b4f
+   источник: ssh-ed25519, закрытый ключ 64 байт (ed25519)
+Метод: K = SHAKE256(метка|алгоритм|ключ); результат HKDF-SHA512(salt=K1, ikm=K2), 64 hex-символов = 32 байт
+Результирующий ключ (64): 5ac51ea4605433014144cf2e383658d37699e939c08009bec8355ab4447c03a2
+K1 и K2 записаны в лист входных данных: /dev/null
+[код возврата: 0]
+
+=== 4. Длина выхода регулируется: те же K1 128 + K2 64, ключ 32 и 128 ===
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py make --input /home/kristina/pq-lab/final-128-64/exports/k1k2_128_64_20261217_185632/inputs_128_64.txt --len 32 
+K1 (идентификация): 999227394aac945a3340b695f360dc747d4ead60276f81d2f5bdb3a434c2baeb62a71b...  | длина 128 симв.
+K2 (валидация):     22945993980cdd1094568ca65d94926cf1271542aa7d6ed8b725c479a7252b4f  | длина 64 симв. | источник: лист входных данных /home/kristina/pq-lab/final-128-64/exports/k1k2_128_64_20261217_185632/inputs_128_64.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 32 hex-символов = 16 байт
+Результирующий ключ (32): 3380cda7e9b353d164f27bd0fc7b871d
+[код возврата: 0]
+
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py make --input /home/kristina/pq-lab/final-128-64/exports/k1k2_128_64_20261217_185632/inputs_128_64.txt --len 128 
+K1 (идентификация): 999227394aac945a3340b695f360dc747d4ead60276f81d2f5bdb3a434c2baeb62a71b...  | длина 128 симв.
+K2 (валидация):     22945993980cdd1094568ca65d94926cf1271542aa7d6ed8b725c479a7252b4f  | длина 64 симв. | источник: лист входных данных /home/kristina/pq-lab/final-128-64/exports/k1k2_128_64_20261217_185632/inputs_128_64.txt
+Метод:              HKDF-SHA512(salt=K1, ikm=K2), выход 128 hex-символов = 64 байт
+Результирующий ключ (128): d5bd2bf07b248ba7c3e51ba7db0a64efee597fb60675f9f45d776b0ea05bd18f88c564f1444f057e0d38aba58f9f9d55dd8cce357957ccecb379c1e4f7743d4f
+[код возврата: 0]
+
+=== 5. Для сравнения: из открытых ключей (1952 + 32 байта) результат не секретный ===
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py hybrid --mldsa /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/mldsa65.pub --ed25519 /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/ed25519.pub --k1-len 128 --k2-len 64 --len 64 --out /dev/null 
+K1 (ML-DSA-65, 128 симв.): 507c2959c6df4e6f32a9bf1e6d577c4c2bfc598102f34f4c4d41d060a482fc89f70cc537fb2c273d25baeb8edfaa9b950a74cb91f9940fde358f119aa9ddb7bc
+   источник: ssh-mldsa-65, открытый ключ 1952 байт (mldsa65.pub)
+K2 (Ed25519, 64 симв.):  a4fc21e37a9d7f8fd0d8acbc8f58f01ecc869510b49d8e7491225673ca6bdc6a
+   источник: ssh-ed25519, открытый ключ 32 байт (ed25519.pub)
+Метод: K = SHAKE256(метка|алгоритм|ключ); результат HKDF-SHA512(salt=K1, ikm=K2), 64 hex-символов = 32 байт
+Результирующий ключ (64): 62e9299c2508251e665c4ca5ef3b1eeac4ce6289ce1f52f5e932540255a59adb
+K1 и K2 записаны в лист входных данных: /dev/null
+ВНИМАНИЕ: оба ключа открытые - результирующий ключ может вычислить любой, у кого есть .pub. Для секретного ключа укажите закрытый ключ (файл без .pub).
+[код возврата: 0]
+
+=== 6. Недопустимые длины отклоняются ===
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py hybrid --mldsa /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/mldsa65 --ed25519 /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/ed25519 --k1-len 256 --k2-len 64 
+Ошибка: длина K1 должна быть (64, 128), получено 256
+[код возврата: 1]
+
+[18:56:32] $ python3 /home/kristina/pq-lab/final-128-64/k1k2.py hybrid --mldsa /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/mldsa65 --ed25519 /home/kristina/pq-lab/final-128-64/hybrid_keys_128_64/ed25519 --k1-len 128 --k2-len 64 --len 48 
+Ошибка: длина ключа должна быть (32, 64, 128), получено 48
+[код возврата: 1]
+

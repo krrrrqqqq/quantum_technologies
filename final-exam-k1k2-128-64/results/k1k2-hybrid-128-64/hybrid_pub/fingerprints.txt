@@ -1,0 +1,2 @@
+256 SHA256:VG++pBYDmbvT1QmpoEd4mQatbE2Wzz5W7MskNwW8/+8 k1k2-ed25519 (ED25519)
+1952 SHA256:29rFFgheTmETp8twh+oRTatfRSe3hh3D1wehrXsehhQ k1k2-mldsa65 (MLDSA-65)
